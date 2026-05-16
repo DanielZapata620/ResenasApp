@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ResenasApp.Views.Controls.ResenaCardView"
+             x:Name="Root">
+    <Border Stroke="#DDD8CF"
+            StrokeThickness="1"
+            BackgroundColor="White"
+            Padding="0"
+            Margin="0,0,0,12">
+        <Border.StrokeShape>
+            <RoundRectangle CornerRadius="8" />
+        </Border.StrokeShape>
+
+        <Grid RowDefinitions="180,Auto" RowSpacing="0">
+            <Image Source="{Binding ImagenUrl}"
+                   Aspect="AspectFill"
+                   BackgroundColor="#E8E4DD" />
+
+            <VerticalStackLayout Grid.Row="1"
+                                 Padding="14"
+                                 Spacing="8">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="{Binding NombrePlatillo}"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#222222" />
+                    <Label Grid.Column="1"
+                           Text="{Binding Calificacion, StringFormat='{}{0}/5'}"
+                           TextColor="#2E5E4E"
+                           FontAttributes="Bold" />
+                </Grid>
+
+                <Label Text="{Binding UbicacionEstablecimiento}"
+                       TextColor="#555555"
+                       FontSize="13" />
+                <Label Text="{Binding Telefono}"
+                       TextColor="#777777"
+                       FontSize="13" />
+                <Label Text="{Binding Usuario.NombreUsuario, StringFormat='Por {0}'}"
+                       TextColor="#777777"
+                       FontSize="13" />
+
+                <Grid ColumnDefinitions="*,*,Auto,Auto" ColumnSpacing="8" Margin="0,6,0,0">
+                    <Button Text="{Binding Likes, StringFormat='Like {0}'}"
+                            Command="{Binding Source={x:Reference Root}, Path=LikeCommand}"
+                            CommandParameter="{Binding .}"
+                            BackgroundColor="#E8E4DD"
+                            TextColor="#222222"
+                            CornerRadius="6"
+                            FontSize="13" />
+                    <Button Grid.Column="1"
+                            Text="{Binding Dislikes, StringFormat='Dislike {0}'}"
+                            Command="{Binding Source={x:Reference Root}, Path=DislikeCommand}"
+                            CommandParameter="{Binding .}"
+                            BackgroundColor="#E8E4DD"
+                            TextColor="#222222"
+                            CornerRadius="6"
+                            FontSize="13" />
+                    <Button Grid.Column="2"
+                            Text="Editar"
+                            Command="{Binding Source={x:Reference Root}, Path=EditarCommand}"
+                            CommandParameter="{Binding .}"
+                            BackgroundColor="Transparent"
+                            TextColor="#2E5E4E"
+                            FontSize="13" />
+                    <Button Grid.Column="3"
+                            Text="Eliminar"
+                            Command="{Binding Source={x:Reference Root}, Path=EliminarCommand}"
+                            CommandParameter="{Binding .}"
+                            BackgroundColor="Transparent"
+                            TextColor="#B3261E"
+                            FontSize="13" />
+                </Grid>
+            </VerticalStackLayout>
+        </Grid>
+    </Border>
+</ContentView>

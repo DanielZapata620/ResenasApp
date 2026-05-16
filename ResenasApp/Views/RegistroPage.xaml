@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ResenasApp.Views.RegistroPage"
+             Title="Registro"
+             BackgroundImageSource="bannerinicio.jpg">
+
+    <Border Margin="24,40,24,40"
+            Background="White"
+            StrokeThickness="0"
+            StrokeShape="RoundRectangle 7">
+
+        <Border.Shadow>
+            <Shadow Brush="#90000000"
+                    Offset="0,4"
+                    Radius="12"
+                    Opacity="0.25"/>
+        </Border.Shadow>
+
+    
+
+            <VerticalStackLayout Background="White"
+                                 Padding="24"
+                                 Spacing="18"
+                                 VerticalOptions="Center">
+
+                <Label Text="Crear cuenta"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="Black" />
+
+                <Label Text="Registrate para compartir tus platillos."
+                       TextColor="#111111"
+                       FontSize="14" />
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Entry Placeholder="Nombre"
+                           TextColor="Black"
+                           Text="{Binding Nombre}" />
+
+                    <Entry Placeholder="Apellido"
+                           TextColor="Black"
+                           Text="{Binding Apellido}" />
+
+                    <Entry Placeholder="Nombre de usuario"
+                           TextColor="Black"
+                           Text="{Binding NombreUsuario}" />
+
+                    <Entry Placeholder="Contrasena"
+                           TextColor="Black"
+                           IsPassword="True"
+                           Text="{Binding Contrasena}" />
+
+                </VerticalStackLayout>
+
+                <Button Text="Registrarme"
+                        Command="{Binding RegistrarCommand}"
+                        BackgroundColor="#2E5E4E"
+                        TextColor="White"
+                        CornerRadius="6" />
+
+                <Button Text="Volver"
+                        Command="{Binding IrLoginCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="#2E5E4E" />
+
+                <Label Text="{Binding Mensaje}"
+                       TextColor="#B3261E" />
+
+                <ActivityIndicator IsRunning="{Binding Cargando}"
+                                   IsVisible="{Binding Cargando}" />
+
+            </VerticalStackLayout>
+
+        
+
+    </Border>
+
+</ContentPage>

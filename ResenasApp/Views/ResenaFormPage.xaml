@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ResenasApp.Views.ResenaFormPage"
+             Title="{Binding TituloFormulario}"
+             BackgroundColor="#F6F6F3">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="{Binding TituloFormulario}"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="#222222" />
+
+            <Image Source="{Binding ImagenPreview}"
+                   HeightRequest="190"
+                   Aspect="AspectFill"
+                   BackgroundColor="#E8E4DD" />
+
+            <Button Text="Tomar foto"
+                    Command="{Binding TomarFotoCommand}"
+                    BackgroundColor="#E8E4DD"
+                    TextColor="#222222"
+                    CornerRadius="6" />
+
+            <Entry Placeholder="Nombre del platillo"
+                   Text="{Binding NombrePlatillo}" />
+
+            <Label Text="Calificacion" TextColor="#555555" />
+            <Stepper Minimum="1"
+                     Maximum="5"
+                     Increment="1"
+                     Value="{Binding Calificacion}" />
+            <Label Text="{Binding Calificacion, StringFormat='{}{0} de 5'}"
+                   TextColor="#333333" />
+
+            <Entry Placeholder="Ubicacion del establecimiento"
+                   Text="{Binding UbicacionEstablecimiento}" />
+            <Entry Placeholder="Telefono opcional"
+                   Keyboard="Telephone"
+                   Text="{Binding Telefono}" />
+
+            <Button Text="Guardar"
+                    Command="{Binding GuardarCommand}"
+                    BackgroundColor="#2E5E4E"
+                    TextColor="White"
+                    CornerRadius="6" />
+
+            <Label Text="{Binding Mensaje}"
+                   TextColor="#B3261E" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

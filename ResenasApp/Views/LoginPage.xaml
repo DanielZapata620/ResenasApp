@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ResenasApp.Views.LoginPage"
+             Title="Iniciar sesion"
+             BackgroundImageSource="bannerinicio.jpg">
+
+
+
+    <Border Margin="24,60,24,60"
+            Background="White"
+            
+            StrokeThickness="0"
+            StrokeShape="RoundRectangle 7">
+        <Border.Shadow>
+            <Shadow Brush="#90000000"
+                Offset="0,4"
+                Radius="12"
+                Opacity="0.25"/>
+        </Border.Shadow>
+
+        <ScrollView>
+            <VerticalStackLayout Background="White" Padding="24" Spacing="18" VerticalOptions="Center">
+
+                <Label Text="Reseñas de alimentos"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="Black" />
+
+                <Label Text="Inicia sesion para compartir tus platillos."
+                   TextColor="#111111"  FontSize="14" />
+
+                <VerticalStackLayout Spacing="10">
+                    <Entry Placeholder="Usuario" 
+                           TextColor="Black" 
+                           Text="{Binding Usuario}" />
+                    <Entry Placeholder="Contrasena" 
+                           TextColor="Black" 
+                           IsPassword="True" 
+                           Text="{Binding Contrasena}" />
+                </VerticalStackLayout>
+
+                <Button Text="Entrar"
+                    Command="{Binding LoginCommand}"
+                    BackgroundColor="#2E5E4E"
+                    TextColor="White"
+                    CornerRadius="6" />
+
+                <Button Text="Crear cuenta"  
+                    Command="{Binding IrRegistroCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="#2E5E4E" />
+
+                <Label Text="{Binding Mensaje}"
+                   TextColor="#B3261E" />
+
+                <ActivityIndicator IsRunning="{Binding Cargando}"
+                               IsVisible="{Binding Cargando}" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Border>
+
+</ContentPage>

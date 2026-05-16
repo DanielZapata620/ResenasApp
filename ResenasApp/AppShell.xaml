@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="ResenasApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:ResenasApp.Views"
+    Title="ResenasApp"
+    Shell.FlyoutBehavior="Disabled">
+
+    <ShellContent
+        Title="Iniciar sesion"
+        ContentTemplate="{DataTemplate views:LoginPage}"
+        Route="login" />
+
+    <ShellContent
+        Title="Resenas"
+        ContentTemplate="{DataTemplate views:DashboardPage}"
+        Route="dashboard" />
+
+</Shell>

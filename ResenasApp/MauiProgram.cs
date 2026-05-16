@@ -1,0 +1,41 @@
+using Microsoft.Extensions.Logging;
+using ResenasApp.Services;
+using ResenasApp.ViewModels;
+using ResenasApp.Views;
+
+namespace ResenasApp
+{
+    public static class MauiProgram
+    {
+        public static MauiApp CreateMauiApp()
+        {
+            var builder = MauiApp.CreateBuilder();
+            builder
+                .UseMauiApp<App>()
+                .ConfigureFonts(fonts =>
+                {
+                    fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+                    fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+                });
+
+#if DEBUG
+            builder.Logging.AddDebug();
+#endif
+
+            builder.Services.AddSingleton<AuthApiService>();
+            builder.Services.AddSingleton<ResenasApiService>();
+
+            builder.Services.AddSingleton<AuthViewModel>();
+            builder.Services.AddSingleton<ResenasViewModel>();
+
+            builder.Services.AddTransient<LoginPage>();
+            builder.Services.AddTransient<RegistroPage>();
+            builder.Services.AddTransient<DashboardPage>();
+            builder.Services.AddTransient<ResenaFormPage>();
+
+            var app = builder.Build();
+            App.Services = app.Services;
+            return app;
+        }
+    }
+}
