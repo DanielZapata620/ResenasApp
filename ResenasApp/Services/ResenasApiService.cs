@@ -18,6 +18,7 @@ namespace ResenasApp.Services
 
         public async Task<List<ResenaDTO>> ObtenerResenas()
         {
+            AgregarToken();
             var resenas = await httpClient.GetFromJsonAsync<List<ResenaDTO>>("api/Resenas") ?? new List<ResenaDTO>();
 
             foreach (var resena in resenas)
@@ -44,10 +45,10 @@ namespace ResenasApp.Services
             return response.IsSuccessStatusCode;
         }
 
-        public async Task<bool> EditarResena(int id, EditarResenaDTO dto)
+        public async Task<bool> EditarResena(EditarResenaDTO dto)
         {
             AgregarToken();
-            var response = await httpClient.PutAsJsonAsync($"api/Resenas/{id}", dto);
+            var response = await httpClient.PutAsJsonAsync($"api/Resenas", dto);
             return response.IsSuccessStatusCode;
         }
 

@@ -29,7 +29,9 @@ namespace API.Controllers
         [AllowAnonymous]
         public IActionResult GetResenas()
         {
-            var resenas = Service.ObtenerResenas();
+            int.TryParse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value, out int idUsuario);
+
+            var resenas = Service.ObtenerResenas(idUsuario);
             return Ok(resenas);
         }
 
@@ -67,8 +69,8 @@ namespace API.Controllers
             return Ok();
         }
 
-        [HttpPut("{id}")]
-        public IActionResult EditarResena(int id, EditarResenaDTO dto)
+        [HttpPut]
+        public IActionResult EditarResena(EditarResenaDTO dto)
         {
             var validacion = EditarValidator.Validate(dto);
 
@@ -85,7 +87,7 @@ namespace API.Controllers
                 return Unauthorized();
 
             var uploadsPath = ObtenerUploadsPath();
-            Service.EditarResena(id, dto, idUsuario, uploadsPath);
+            Service.EditarResena(dto, idUsuario, uploadsPath);
 
             //if (!result)
             //    return NotFound("La resena no existe o no pertenece al usuario.");

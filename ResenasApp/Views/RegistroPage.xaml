@@ -37,20 +37,20 @@
 
                     <Entry Placeholder="Nombre"
                            TextColor="Black"
-                           Text="{Binding Nombre}" />
+                           Text="{Binding RegistroUsuarioDTO.Nombre}" />
 
                     <Entry Placeholder="Apellido"
                            TextColor="Black"
-                           Text="{Binding Apellido}" />
+                           Text="{Binding RegistroUsuarioDTO.Apellido}" />
 
                     <Entry Placeholder="Nombre de usuario"
                            TextColor="Black"
-                           Text="{Binding NombreUsuario}" />
+                           Text="{Binding RegistroUsuarioDTO.NombreUsuario}" />
 
                     <Entry Placeholder="Contrasena"
                            TextColor="Black"
                            IsPassword="True"
-                           Text="{Binding Contrasena}" />
+                           Text="{Binding RegistroUsuarioDTO.Contrasena}" />
 
                 </VerticalStackLayout>
 

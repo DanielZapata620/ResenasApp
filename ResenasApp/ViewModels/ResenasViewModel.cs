@@ -1,3 +1,4 @@
+using CommunityToolkit.Maui.Alerts;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ResenasApp.Models;
@@ -10,42 +11,41 @@ namespace ResenasApp.ViewModels
     {
         private readonly ResenasApiService resenasService;
         private readonly AuthApiService authService;
-        private string? imagenBase64;
-        private int resenaId;
+
+        [ObservableProperty]
         private bool editando;
 
         [ObservableProperty]
-        private string? nombrePlatillo;
+        private bool verMisResenas = false;
 
-        [ObservableProperty]
-        private int calificacion = 5;
 
-        [ObservableProperty]
-        private string? ubicacionEstablecimiento;
 
-        [ObservableProperty]
-        private string? telefono;
-
-        [ObservableProperty]
-        private string? imagenPreview;
 
         [ObservableProperty]
         private string? mensaje;
 
         [ObservableProperty]
-        private string tituloFormulario = "Nueva resena";
+        private CrearResenaDTO crearResena;
+
+        [ObservableProperty]
+        private EditarResenaDTO editarResena;
+
 
         [ObservableProperty]
         private bool cargando;
+
+
+
+        public ObservableCollection<ResenaDTO> Resenas { get; set; } = new();
 
         public ResenasViewModel(ResenasApiService resenasService, AuthApiService authService)
         {
             this.resenasService = resenasService;
             this.authService = authService;
-            Resenas = new ObservableCollection<ResenaDTO>();
+
         }
 
-        public ObservableCollection<ResenaDTO> Resenas { get; }
+
 
         [RelayCommand]
         public async Task Cargar()
@@ -62,13 +62,34 @@ namespace ResenasApp.ViewModels
         }
 
         [RelayCommand]
+        public async Task CargarMisResenas()
+        {
+            VerMisResenas = true;
+            Cargando = true;
+
+            Mensaje = "";
+            Resenas.Clear();
+
+            var lista = await resenasService.ObtenerMisResenas();
+            foreach (var resena in lista)
+                Resenas.Add(resena);
+
+            Cargando = false;
+        }
+
+        [RelayCommand]
         private async Task Nueva()
         {
-            LimpiarFormulario();
+
             editando = false;
-            TituloFormulario = "Nueva resena";
+            CrearResena = new();
             await AppShell.Current.GoToAsync("resenaform");
         }
+
+       
+
+
+
 
         [RelayCommand]
         private async Task Editar(ResenaDTO? resena)
@@ -77,55 +98,51 @@ namespace ResenasApp.ViewModels
                 return;
 
             editando = true;
-            resenaId = resena.Id;
-            TituloFormulario = "Editar resena";
-            NombrePlatillo = resena.NombrePlatillo;
-            Calificacion = resena.Calificacion;
-            UbicacionEstablecimiento = resena.UbicacionEstablecimiento;
-            Telefono = resena.Telefono;
-            ImagenPreview = resena.ImagenUrl;
-            imagenBase64 = null;
+            EditarResena = new();
+            EditarResena.Id = resena.Id;
+            EditarResena.NombrePlatillo = resena.NombrePlatillo;
+            EditarResena.Calificacion = resena.Calificacion;
+            EditarResena.UbicacionEstablecimiento = resena.UbicacionEstablecimiento;
+            EditarResena.Telefono = resena.Telefono = resena.Telefono;
+            EditarResena.ImagenUrl = resena.ImagenUrl;
 
-            await AppShell.Current.GoToAsync("resenaform");
+
+
+            await AppShell.Current.GoToAsync("editarresena");
+        }
+
+        [RelayCommand]
+        private async Task CrearNuevaResena()
+        {
+            Mensaje = "";
+
+            if (string.IsNullOrWhiteSpace(CrearResena.ImagenBase64))
+            {
+                Mensaje = "Toma una foto del platillo.";
+                return;
+            }
+
+
+            await resenasService.CrearResena(CrearResena);
+            await Cargar();
+            await AppShell.Current.GoToAsync("..");
+            await Snackbar.Make(
+                   "Se ha creado la reseña",
+                   duration: TimeSpan.FromSeconds(3))
+                   .Show();
         }
 
         [RelayCommand]
         private async Task Guardar()
         {
             Mensaje = "";
-
-            if (!editando && string.IsNullOrWhiteSpace(imagenBase64))
-            {
-                Mensaje = "Toma una foto del platillo.";
-                return;
-            }
-
-            var result = editando
-                ? await resenasService.EditarResena(resenaId, new EditarResenaDTO
-                {
-                    NombrePlatillo = NombrePlatillo,
-                    Calificacion = Calificacion,
-                    UbicacionEstablecimiento = UbicacionEstablecimiento,
-                    Telefono = Telefono,
-                    ImagenBase64 = imagenBase64
-                })
-                : await resenasService.CrearResena(new CrearResenaDTO
-                {
-                    NombrePlatillo = NombrePlatillo,
-                    Calificacion = Calificacion,
-                    UbicacionEstablecimiento = UbicacionEstablecimiento,
-                    Telefono = Telefono,
-                    ImagenBase64 = imagenBase64
-                });
-
-            if (!result)
-            {
-                Mensaje = "No se pudo guardar la resena.";
-                return;
-            }
-
+            await resenasService.EditarResena(EditarResena);
             await Cargar();
             await AppShell.Current.GoToAsync("..");
+            await Snackbar.Make(
+                  "Se ha guardado la reseña",
+                  duration: TimeSpan.FromSeconds(3))
+                  .Show();
         }
 
         [RelayCommand]
@@ -140,8 +157,15 @@ namespace ResenasApp.ViewModels
             using var memoryStream = new MemoryStream();
             await stream.CopyToAsync(memoryStream);
 
-            imagenBase64 = Convert.ToBase64String(memoryStream.ToArray());
-            ImagenPreview = foto.FullPath;
+            if (editando)
+                EditarResena.ImagenBase64 = Convert.ToBase64String(memoryStream.ToArray());
+            else
+                CrearResena.ImagenBase64 = Convert.ToBase64String(memoryStream.ToArray());
+
+            if (editando)
+                EditarResena.ImagenUrl = foto.FullPath;
+            else
+                CrearResena.ImagenUrl = foto.FullPath;
         }
 
         [RelayCommand]
@@ -149,6 +173,7 @@ namespace ResenasApp.ViewModels
         {
             if (resena != null && await resenasService.Like(resena.Id))
                 await Cargar();
+
         }
 
         [RelayCommand]
@@ -176,16 +201,6 @@ namespace ResenasApp.ViewModels
             await AppShell.Current.GoToAsync("//login");
         }
 
-        private void LimpiarFormulario()
-        {
-            resenaId = 0;
-            NombrePlatillo = "";
-            Calificacion = 5;
-            UbicacionEstablecimiento = "";
-            Telefono = "";
-            imagenBase64 = null;
-            ImagenPreview = null;
-            Mensaje = "";
-        }
+
     }
 }

@@ -21,10 +21,12 @@ namespace API.Services
         public Repository<Reaccionresena> ReaccionRepo { get; }
         public IMapper Mapper { get; }
 
-        public List<ResenaDTO> ObtenerResenas()
+        
+        public List<ResenaDTO> ObtenerResenas(int usuarioId)
         {
             var resenas = ResenaRepo.Query()
                 .Include(x => x.Usuario)
+                 .Where(x => x.UsuarioId != usuarioId)
                 .OrderByDescending(x => x.FechaCreacion)
                 .ToList();
 
@@ -59,9 +61,9 @@ namespace API.Services
             
         }
 
-        public void EditarResena(int id, EditarResenaDTO dto, int usuarioId, string uploadsPath)
+        public void EditarResena(EditarResenaDTO dto, int usuarioId, string uploadsPath)
         {
-            var resena = ResenaRepo.Get(id);
+            var resena = ResenaRepo.Get(dto.Id);
             if (resena == null)
                 throw new NullReferenceException("Resena no encontrada.");
             if (resena.UsuarioId != usuarioId)

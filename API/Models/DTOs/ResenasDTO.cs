@@ -11,6 +11,7 @@ namespace API.Models.DTOs
 
     public class EditarResenaDTO
     {
+        public int Id { get; set; }
         public string? NombrePlatillo { get; set; }
         public int Calificacion { get; set; }
         public string? UbicacionEstablecimiento { get; set; }

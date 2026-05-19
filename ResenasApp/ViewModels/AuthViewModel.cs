@@ -1,7 +1,10 @@
+using CommunityToolkit.Maui.Alerts;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+
 using ResenasApp.Models;
 using ResenasApp.Services;
+
 
 namespace ResenasApp.ViewModels
 {
@@ -10,19 +13,12 @@ namespace ResenasApp.ViewModels
         private readonly AuthApiService authService;
 
         [ObservableProperty]
-        private string? usuario;
+        private LoginDTO loginDTO = new LoginDTO();
 
         [ObservableProperty]
-        private string? contrasena;
+        private RegistroUsuarioDTO registroUsuarioDTO = new RegistroUsuarioDTO();
 
-        [ObservableProperty]
-        private string? nombre;
 
-        [ObservableProperty]
-        private string? apellido;
-
-        [ObservableProperty]
-        private string? nombreUsuario;
 
         [ObservableProperty]
         private string? mensaje;
@@ -38,55 +34,74 @@ namespace ResenasApp.ViewModels
         [RelayCommand]
         private async Task Login()
         {
-            Cargando = true;
-            Mensaje = "";
-
-            var result = await authService.Login(new LoginDTO
+            try
             {
-                Usuario = Usuario,
-                Contrasena = Contrasena
-            });
+                Cargando = true;
+                Mensaje = "";
 
-            Cargando = false;
+                var result = await authService.Login(LoginDTO);
 
-            if (result == null)
+                Cargando = false;
+
+                if (result == null)
+                {
+                    Mensaje = "Usuario o contrasena incorrectos.";
+
+                }
+                else
+                {
+                    LoginDTO = new();
+                    await AppShell.Current.GoToAsync("//dashboard");
+                }
+            }
+            catch (Exception ex)
             {
-                Mensaje = "Usuario o contrasena incorrectos.";
-                return;
+                Cargando = false;
+                await Snackbar.Make(
+    ex.Message,
+    duration: TimeSpan.FromSeconds(3))
+.Show();
             }
 
-            Usuario = "";
-            Contrasena = "";
-            await AppShell.Current.GoToAsync("//dashboard");
+
+
         }
 
         [RelayCommand]
         private async Task Registrar()
         {
-            Cargando = true;
-            Mensaje = "";
-
-            var result = await authService.Registrar(new RegistroUsuarioDTO
+            try
             {
-                Nombre = Nombre,
-                Apellido = Apellido,
-                NombreUsuario = NombreUsuario,
-                Contrasena = Contrasena
-            });
 
-            Cargando = false;
+                Cargando = true;
+                Mensaje = "";
 
-            if (result == null)
+                var result = await authService.Registrar(RegistroUsuarioDTO);
+
+                Cargando = false;
+
+                if (result == null)
+                {
+                    RegistroUsuarioDTO = new();
+                    await AppShell.Current.GoToAsync("..");
+
+                }
+                else
+                {
+                    Mensaje = result;
+
+                }
+            }
+            catch (Exception ex)
             {
-                Mensaje = "No se pudo registrar el usuario.";
-                return;
+                Cargando = false;
+                await Snackbar.Make(
+    ex.Message,
+    duration: TimeSpan.FromSeconds(3))
+.Show();
             }
 
-            Nombre = "";
-            Apellido = "";
-            NombreUsuario = "";
-            Contrasena = "";
-            await AppShell.Current.GoToAsync("..");
+
         }
 
         [RelayCommand]

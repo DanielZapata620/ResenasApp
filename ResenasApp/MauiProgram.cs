@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 using ResenasApp.Services;
 using ResenasApp.ViewModels;
+using CommunityToolkit.Maui;
 using ResenasApp.Views;
 
 namespace ResenasApp
@@ -11,12 +12,16 @@ namespace ResenasApp
         {
             var builder = MauiApp.CreateBuilder();
             builder
-                .UseMauiApp<App>()
-                .ConfigureFonts(fonts =>
-                {
-                    fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-                    fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-                });
+    .UseMauiApp<App>()
+    .UseMauiCommunityToolkit(options =>
+    {
+        options.SetShouldEnableSnackbarOnWindows(true);
+    })
+    .ConfigureFonts(fonts =>
+    {
+        fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+        fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+    });
 
 #if DEBUG
             builder.Logging.AddDebug();

@@ -2,16 +2,16 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ResenasApp.Views.ResenaFormPage"
-             Title="{Binding TituloFormulario}"
+             Title="Agregar Reseña"
              BackgroundColor="#F6F6F3">
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="12">
-            <Label Text="{Binding TituloFormulario}"
+            <Label Text="Agregar Reseña"
                    FontSize="24"
                    FontAttributes="Bold"
                    TextColor="#222222" />
 
-            <Image Source="{Binding ImagenPreview}"
+            <Image Source="{Binding CrearResena.ImagenUrl}"
                    HeightRequest="190"
                    Aspect="AspectFill"
                    BackgroundColor="#E8E4DD" />
@@ -23,24 +23,25 @@
                     CornerRadius="6" />
 
             <Entry Placeholder="Nombre del platillo"
-                   Text="{Binding NombrePlatillo}" />
+                   Text="{Binding CrearResena.NombrePlatillo}" />
 
             <Label Text="Calificacion" TextColor="#555555" />
             <Stepper Minimum="1"
                      Maximum="5"
                      Increment="1"
-                     Value="{Binding Calificacion}" />
-            <Label Text="{Binding Calificacion, StringFormat='{}{0} de 5'}"
+                     BackgroundColor="AliceBlue"
+                     Value="{Binding CrearResena.Calificacion}" />
+            <Label Text="{Binding CrearResena.Calificacion, StringFormat='{}{0} de 5'}"
                    TextColor="#333333" />
 
             <Entry Placeholder="Ubicacion del establecimiento"
-                   Text="{Binding UbicacionEstablecimiento}" />
+                   Text="{Binding CrearResena.UbicacionEstablecimiento}" />
             <Entry Placeholder="Telefono opcional"
                    Keyboard="Telephone"
-                   Text="{Binding Telefono}" />
+                   Text="{Binding CrearResena.Telefono}" />
 
             <Button Text="Guardar"
-                    Command="{Binding GuardarCommand}"
+                    Command="{Binding CrearNuevaResenaCommand}"
                     BackgroundColor="#2E5E4E"
                     TextColor="White"
                     CornerRadius="6" />

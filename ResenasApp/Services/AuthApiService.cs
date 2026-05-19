@@ -17,31 +17,57 @@ namespace ResenasApp.Services
 
         public async Task<LoginResponseDTO?> Login(LoginDTO dto)
         {
-            var response = await httpClient.PostAsJsonAsync("api/Auth", dto);
-
-            if (!response.IsSuccessStatusCode)
-                return null;
-
-            var result = await response.Content.ReadFromJsonAsync<LoginResponseDTO>();
-
-            if (result != null)
+            try
             {
-                Preferences.Set("token", result.Token);
-                Preferences.Set("nombreUsuario", result.Usuario.NombreUsuario);
-                Preferences.Set("nombre", result.Usuario.Nombre);
+                if (Connectivity.Current.NetworkAccess != NetworkAccess.Internet)
+                    throw new Exception("Verifica tu conexión a internet.");
+
+                var response = await httpClient.PostAsJsonAsync("api/Auth", dto);
+
+                if (!response.IsSuccessStatusCode)
+                    return null;
+
+                var result = await response.Content.ReadFromJsonAsync<LoginResponseDTO>();
+
+                if (result != null)
+                {
+                    Preferences.Set("token", result.Token);
+                    Preferences.Set("nombreUsuario", result.Usuario.NombreUsuario);
+                    Preferences.Set("nombre", result.Usuario.Nombre);
+                }
+
+                return result;
+            }
+            catch (HttpRequestException)
+            {
+                throw new Exception("No se pudo conectar con la API");
             }
 
-            return result;
         }
 
-        public async Task<UsuarioDTO?> Registrar(RegistroUsuarioDTO dto)
+        public async Task<string?> Registrar(RegistroUsuarioDTO dto)
         {
-            var response = await httpClient.PostAsJsonAsync("api/Auth/registrar", dto);
+            try
+            {
+                if (Connectivity.Current.NetworkAccess != NetworkAccess.Internet)
+                    throw new Exception("Verifica tu conexión a internet.");
 
-            if (!response.IsSuccessStatusCode)
+                var response = await httpClient.PostAsJsonAsync("api/Auth/registrar", dto);
+
+                if (response.StatusCode == System.Net.HttpStatusCode.BadRequest)
+                {
+                    var error = await response.Content.ReadAsStringAsync();
+                    return (error);
+                }
                 return null;
+            }
 
-            return await response.Content.ReadFromJsonAsync<UsuarioDTO>();
+            catch (HttpRequestException)
+            {
+                throw new Exception("No se pudo conectar con la API");
+            }
+
+
         }
 
         public void CerrarSesion()

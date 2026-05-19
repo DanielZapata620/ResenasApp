@@ -1,21 +1,29 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+
 namespace ResenasApp.Models
 {
-    public class CrearResenaDTO
+    public partial class CrearResenaDTO : ObservableObject
     {
         public string? NombrePlatillo { get; set; }
-        public int Calificacion { get; set; }
+        [ObservableProperty]
+        private int calificacion;
         public string? UbicacionEstablecimiento { get; set; }
         public string? Telefono { get; set; }
         public string? ImagenBase64 { get; set; }
+        [ObservableProperty]
+        private string? imagenUrl;
     }
 
     public class EditarResenaDTO
     {
+        public int Id { get; set; }
         public string? NombrePlatillo { get; set; }
         public int Calificacion { get; set; }
         public string? UbicacionEstablecimiento { get; set; }
         public string? Telefono { get; set; }
         public string? ImagenBase64 { get; set; }
+        public string? ImagenUrl { get; set; }
+
     }
 
     public class ResenaDTO
