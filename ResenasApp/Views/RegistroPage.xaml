@@ -5,7 +5,7 @@
              Title="Registro"
              BackgroundImageSource="bannerinicio.jpg">
 
-    <Border Margin="24,40,24,40"
+    <Border Margin="24,150,24,150"
             Background="White"
             StrokeThickness="0"
             StrokeShape="RoundRectangle 7">

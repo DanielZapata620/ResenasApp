@@ -46,53 +46,65 @@ namespace API.Controllers
         [HttpPost]
         public IActionResult CrearResena(CrearResenaDTO dto)
         {
-            var validacion = CrearValidator.Validate(dto);
-
-            if (!validacion.IsValid)
+            try
             {
-                var errores = string.Join("\n",
-                    validacion.Errors.Select(e => e.ErrorMessage));
+                var validacion = CrearValidator.Validate(dto);
 
-                return BadRequest(errores);
+                if (!validacion.IsValid)
+                {
+                    var errores = string.Join("\n",
+                        validacion.Errors.Select(e => e.ErrorMessage));
+
+                    return BadRequest(errores);
+                }
+
+                int.TryParse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value, out int idUsuario);
+                if (idUsuario == 0)
+                    return Unauthorized();
+
+                var uploadsPath = ObtenerUploadsPath();
+                Service.CrearResena(dto, idUsuario, uploadsPath);
+
+                return Ok();
             }
-
-            int.TryParse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value, out int idUsuario);
-            if (idUsuario == 0)
-                return Unauthorized();
-
-            var uploadsPath = ObtenerUploadsPath();
-            Service.CrearResena(dto, idUsuario, uploadsPath);
-
-            //if (result == null)
-            //    return BadRequest("No se pudo crear la resena.");
-
-            return Ok();
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
 
         [HttpPut]
         public IActionResult EditarResena(EditarResenaDTO dto)
         {
-            var validacion = EditarValidator.Validate(dto);
-
-            if (!validacion.IsValid)
+            try
             {
-                var errores = string.Join("\n",
-                    validacion.Errors.Select(e => e.ErrorMessage));
+                var validacion = EditarValidator.Validate(dto);
 
-                return BadRequest(errores);
+                if (!validacion.IsValid)
+                {
+                    var errores = string.Join("\n",
+                        validacion.Errors.Select(e => e.ErrorMessage));
+
+                    return BadRequest(errores);
+                }
+
+                int.TryParse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value, out int idUsuario);
+                if (idUsuario == 0)
+                    return Unauthorized();
+
+                var uploadsPath = ObtenerUploadsPath();
+                Service.EditarResena(dto, idUsuario, uploadsPath);
+
+                //if (!result)
+                //    return NotFound("La resena no existe o no pertenece al usuario.");
+
+                return Ok();
             }
 
-            int.TryParse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value, out int idUsuario);
-            if (idUsuario == 0)
-                return Unauthorized();
-
-            var uploadsPath = ObtenerUploadsPath();
-            Service.EditarResena(dto, idUsuario, uploadsPath);
-
-            //if (!result)
-            //    return NotFound("La resena no existe o no pertenece al usuario.");
-
-            return Ok();
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
 
         [HttpDelete("{id}")]
@@ -114,29 +126,39 @@ namespace API.Controllers
         [HttpPut("{id}/like")]
         public IActionResult Like(int id)
         {
-            int.TryParse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value, out int idUsuario);
-            if (idUsuario == 0)
-                return Unauthorized();
+            try
+            {
+                int.TryParse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value, out int idUsuario);
+                if (idUsuario == 0)
+                    return Unauthorized();
 
-            Service.Like(id, idUsuario);
-            //if (!result)
-            //    return NotFound("La resena no existe.");
+                Service.Dislike(id, idUsuario);
 
-            return Ok();
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
 
         [HttpPut("{id}/dislike")]
         public IActionResult Dislike(int id)
         {
-            int.TryParse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value, out int idUsuario);
-            if (idUsuario == 0)
-                return Unauthorized();
+            try
+            {
+                int.TryParse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value, out int idUsuario);
+                if (idUsuario == 0)
+                    return Unauthorized();
 
-            Service.Dislike(id, idUsuario);
-            //if (!result)
-            //    return NotFound("La resena no existe.");
+                Service.Dislike(id, idUsuario);
 
-            return Ok();
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
 
         private string ObtenerUploadsPath()

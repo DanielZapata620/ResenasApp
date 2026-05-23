@@ -1,14 +1,13 @@
-using Microsoft.Extensions.DependencyInjection;
 using ResenasApp.ViewModels;
 
 namespace ResenasApp.Views
 {
     public partial class EditarResenaPage : ContentPage
     {
-        public EditarResenaPage()
+        public EditarResenaPage(ResenasViewModel vm)
         {
             InitializeComponent();
-            BindingContext = App.Services.GetRequiredService<ResenasViewModel>();
+            BindingContext = vm;
         }
     }
 }

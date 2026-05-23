@@ -30,6 +30,11 @@ namespace ResenasApp
             builder.Services.AddSingleton<AuthApiService>();
             builder.Services.AddSingleton<ResenasApiService>();
 
+            builder.Services.AddSingleton(new HttpClient
+            {
+                BaseAddress = new Uri(ApiConfig.BaseUrl)
+            });
+
             builder.Services.AddSingleton<AuthViewModel>();
             builder.Services.AddSingleton<ResenasViewModel>();
 
@@ -37,6 +42,7 @@ namespace ResenasApp
             builder.Services.AddTransient<RegistroPage>();
             builder.Services.AddTransient<DashboardPage>();
             builder.Services.AddTransient<ResenaFormPage>();
+            builder.Services.AddTransient<EditarResenaPage>();
 
             var app = builder.Build();
             App.Services = app.Services;

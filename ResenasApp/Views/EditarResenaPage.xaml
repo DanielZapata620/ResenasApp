@@ -2,52 +2,195 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ResenasApp.Views.EditarResenaPage"
-             Title="Agregar Reseña"
-             BackgroundColor="#F6F6F3">
-    <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="12">
-            <Label Text="Editar Reseña"
-                   FontSize="24"
+             BackgroundColor="White"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="60,*,70">
+
+        <!-- HEADER -->
+        <Grid BackgroundColor="#F9A62B"
+              Padding="14,0"
+              ColumnDefinitions="Auto,*">
+
+            <ImageButton Source="logout.png"
+                         BackgroundColor="Transparent"
+                         WidthRequest="24"
+                         HeightRequest="24"
+                         VerticalOptions="Center" />
+
+            <Label Grid.Column="1"
+                   Text="EDITAR RESEÑA"
+                   FontSize="18"
                    FontAttributes="Bold"
-                   TextColor="#222222" />
+                   TextColor="Black"
+                   VerticalOptions="Center"
+                   Margin="10,0,0,0" />
 
-            <Image Source="{Binding EditarResena.ImagenUrl}"
-                   HeightRequest="190"
-                   Aspect="AspectFill"
-                   BackgroundColor="#E8E4DD" />
+        </Grid>
 
-            <Button Text="Tomar foto"
-                    Command="{Binding TomarFotoCommand}"
-                    BackgroundColor="#E8E4DD"
-                    TextColor="#222222"
-                    CornerRadius="6" />
+        <!-- CONTENIDO -->
+        <VerticalStackLayout Grid.Row="1"
+                             Padding="10,12"
+                             Spacing="8">
 
-            <Entry Placeholder="Nombre del platillo"
-                   Text="{Binding EditarResena.NombrePlatillo}" />
+            <!-- IMAGEN -->
+            <Border BackgroundColor="#D9D9D9"
+                    StrokeThickness="0"
+                    HeightRequest="145"
+                    StrokeShape="RoundRectangle 2">
 
-            <Label Text="Calificacion" TextColor="#555555" />
-            <Stepper Minimum="1"
-                     Maximum="5"
-                     Increment="1"
-                     BackgroundColor="AliceBlue"
-                     Value="{Binding EditarResena.Calificacion}" />
-            <Label Text="{Binding EditarResena.Calificacion, StringFormat='{}{0} de 5'}"
-                   TextColor="#333333" />
+                <Image Source="{Binding EditarResena.ImagenUrl}"
+                       Aspect="AspectFill" />
 
-            <Entry Placeholder="Ubicacion del establecimiento"
-                   Text="{Binding EditarResena.UbicacionEstablecimiento}" />
-            <Entry Placeholder="Telefono opcional"
-                   Keyboard="Telephone"
-                   Text="{Binding EditarResena.Telefono}" />
+            </Border>
 
-            <Button Text="Guardar"
-                    Command="{Binding GuardarCommand}"
-                    BackgroundColor="#2E5E4E"
-                    TextColor="White"
-                    CornerRadius="6" />
+            <!-- FOTO -->
+            <Grid ColumnDefinitions="*,8,*">
 
+                <Button Text="TOMAR FOTO"
+                        Command="{Binding TomarFotoCommand}"
+                        BackgroundColor="#3A2118"
+                        TextColor="White"
+                        FontSize="12"
+                        CornerRadius="8"
+                        HeightRequest="34" />
+
+                <Button Grid.Column="2"
+                        Text="GALERIA"
+                        Command="{Binding SeleccionarFotoCommand}"
+                        BackgroundColor="#3A2118"
+                        TextColor="White"
+                        FontSize="12"
+                        CornerRadius="8"
+                        HeightRequest="34" />
+
+            </Grid>
+
+            <!-- NOMBRE -->
+            <Label Text="NOMBRE DEL PLATILLO *"
+                   FontSize="11"
+                   FontAttributes="Bold"
+                   TextColor="Black" />
+
+            <Border BackgroundColor="#D9D9D9"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 8"
+                    HeightRequest="34">
+
+                <Entry Text="{Binding EditarResena.NombrePlatillo}"
+                       FontSize="13"
+                       BackgroundColor="Transparent"
+                       TextColor="Black"
+                       Margin="8,0" />
+
+            </Border>
+
+            <!-- CALIFICACION -->
+            <Label Text="CALIFICACION *"
+                   FontSize="11"
+                   FontAttributes="Bold"
+                   TextColor="Black" />
+
+            <Grid ColumnDefinitions="50,*,50">
+
+                <Button Text="-" Command="{Binding DisminuirCalificacionCommand}"
+                        FontSize="18"
+                        TextColor="Black"
+                        BackgroundColor="#D9D9D9"
+                        CornerRadius="8"
+                        HeightRequest="30"
+                        WidthRequest="50" />
+
+                <Label Grid.Column="1"
+                       Text="{Binding EditarResena.Calificacion}"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="Black"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+
+                <Button Grid.Column="2"
+                        Text="+" Command="{Binding IncrementarCalificacionCommand}"
+                        FontSize="16"
+                        TextColor="Black"
+                        BackgroundColor="#D9D9D9"
+                        CornerRadius="8"
+                        HeightRequest="30"
+                        WidthRequest="50" />
+
+            </Grid>
+
+            <!-- UBICACION -->
+            <Label Text="UBICACION *"
+                   FontSize="11"
+                   FontAttributes="Bold"
+                   TextColor="Black" />
+
+            <Border BackgroundColor="#D9D9D9"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 8"
+                    HeightRequest="34">
+
+                <Entry Text="{Binding EditarResena.UbicacionEstablecimiento}"
+                       FontSize="13"
+                       BackgroundColor="Transparent"
+                       TextColor="Black"
+                       Margin="8,0" />
+
+            </Border>
+
+            <!-- TELEFONO -->
+            <Label Text="TELEFONO"
+                   FontSize="11"
+                   FontAttributes="Bold"
+                   TextColor="Black" />
+
+            <Border BackgroundColor="#D9D9D9"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 8"
+                    HeightRequest="34">
+
+                <Entry Text="{Binding EditarResena.Telefono}"
+                       Keyboard="Telephone"
+                       FontSize="13"
+                       BackgroundColor="Transparent"
+                       TextColor="Black"
+                       Margin="8,0" />
+
+            </Border>
+
+            <!-- MENSAJE -->
             <Label Text="{Binding Mensaje}"
-                   TextColor="#B3261E" />
+                   TextColor="#C62828"
+                   FontSize="11"
+                   FontAttributes="Bold" />
+
         </VerticalStackLayout>
-    </ScrollView>
+
+        <!-- BOTONES ABAJO -->
+        <Grid Grid.Row="2"
+              Padding="8,0,8,10"
+              ColumnDefinitions="*,14,*"
+              VerticalOptions="End">
+
+            <Button Text="GUARDAR"
+                    Command="{Binding GuardarCommand}"
+                    BackgroundColor="#3A2118"
+                    TextColor="White"
+                    FontSize="13"
+                    CornerRadius="10"
+                    HeightRequest="36" />
+
+            <Button Grid.Column="2"
+                    Text="CANCELAR"
+                    BackgroundColor="#3A2118"
+                    TextColor="White"
+                    FontSize="13"
+                    CornerRadius="10"
+                    HeightRequest="36" />
+
+        </Grid>
+
+    </Grid>
+
 </ContentPage>

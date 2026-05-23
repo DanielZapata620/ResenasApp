@@ -29,6 +29,7 @@ namespace API.Models.DTOs
         public string Imagen { get; set; } = null!;
         public int Likes { get; set; }
         public int Dislikes { get; set; }
+        public int MiReaccion { get; set; } // 0 nada, 1 like, 2 dislike
         public DateTime FechaCreacion { get; set; }
         public UsuarioDTO Usuario { get; set; } = null!;
     }

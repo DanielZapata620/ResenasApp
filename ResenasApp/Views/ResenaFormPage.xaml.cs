@@ -1,14 +1,13 @@
-using Microsoft.Extensions.DependencyInjection;
 using ResenasApp.ViewModels;
 
 namespace ResenasApp.Views
 {
     public partial class ResenaFormPage : ContentPage
     {
-        public ResenaFormPage()
+        public ResenaFormPage(ResenasViewModel vm)
         {
             InitializeComponent();
-            BindingContext = App.Services.GetRequiredService<ResenasViewModel>();
+            BindingContext = vm;
         }
     }
 }

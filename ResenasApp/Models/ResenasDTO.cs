@@ -14,19 +14,23 @@ namespace ResenasApp.Models
         private string? imagenUrl;
     }
 
-    public class EditarResenaDTO
+    public partial class EditarResenaDTO : ObservableObject
     {
         public int Id { get; set; }
         public string? NombrePlatillo { get; set; }
-        public int Calificacion { get; set; }
+
+        [ObservableProperty]
+        private int calificacion;
+
         public string? UbicacionEstablecimiento { get; set; }
         public string? Telefono { get; set; }
         public string? ImagenBase64 { get; set; }
-        public string? ImagenUrl { get; set; }
 
+        [ObservableProperty]
+        private string? imagenUrl;
     }
 
-    public class ResenaDTO
+    public partial class ResenaDTO : ObservableObject
     {
         public int Id { get; set; }
         public string NombrePlatillo { get; set; } = null!;
@@ -35,8 +39,16 @@ namespace ResenasApp.Models
         public string? Telefono { get; set; }
         public string Imagen { get; set; } = null!;
         public string ImagenUrl { get; set; } = null!;
-        public int Likes { get; set; }
-        public int Dislikes { get; set; }
+
+        [ObservableProperty]
+        private int likes;
+
+        [ObservableProperty]
+        private int dislikes;
+
+        [ObservableProperty]
+        private int miReaccion;
+
         public DateTime FechaCreacion { get; set; }
         public UsuarioDTO Usuario { get; set; } = null!;
     }

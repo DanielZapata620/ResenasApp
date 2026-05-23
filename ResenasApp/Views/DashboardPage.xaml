@@ -3,74 +3,165 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:ResenasApp.Views.Controls"
              x:Class="ResenasApp.Views.DashboardPage"
-             Title="Dashboard"
-             BackgroundColor="#F8F9FA">
-    <Grid RowDefinitions="75,*">
+             BackgroundColor="White">
 
-        <Grid BackgroundColor="#FFFFFF" Padding="20,0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="15">
-            <Grid.Shadow>
-                <Shadow Brush="#000000" Offset="0,1" Radius="3" Opacity="0.05"/>
-            </Grid.Shadow>
+    <Grid RowDefinitions="72,*">
 
-            <Label Text="Explorar" FontSize="24" FontAttributes="Bold" TextColor="#1A1A1A" VerticalOptions="Center" CharacterSpacing="-0.5" />
+        <!-- HEADER -->
+        <Grid BackgroundColor="#FFA72A"
+              Padding="18,0"
+              ColumnDefinitions="*,Auto,Auto"
+              ColumnSpacing="18">
 
-            <ImageButton Grid.Column="1" Source="logout.png" Command="{Binding CerrarSesionCommand}"
-                         BackgroundColor="Transparent" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" Opacity="0.7"/>
+            <Label Text="DASHBOARD"
+                   FontSize="25"
+                   FontAttributes="Bold"
+                   TextColor="Black"
+                   VerticalOptions="Center" />
 
-            <Border Grid.Column="2" WidthRequest="38" HeightRequest="38" StrokeThickness="0" StrokeShape="RoundRectangle 19" BackgroundColor="#FFA726" VerticalOptions="Center">
-                <Label Text="D" FontSize="16" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+            <ImageButton Grid.Column="1"
+                         Source="logout.png"
+                         Command="{Binding CerrarSesionCommand}"
+                         BackgroundColor="Transparent"
+                         WidthRequest="10"
+                         HeightRequest="10"
+                         Padding="5"/>
+
+            <Border Grid.Column="2"
+                    WidthRequest="42"
+                    HeightRequest="42"
+                    BackgroundColor="#3A2118"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 21">
+
+                <Label Text="D"
+                       TextColor="White"
+                       FontSize="18"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+
             </Border>
+
         </Grid>
 
-        <Grid Grid.Row="1" Padding="16" RowDefinitions="Auto,Auto,*" RowSpacing="16">
+        <!-- CONTENIDO -->
+        <Grid Grid.Row="1"
+              Padding="18,30,18,0"
+              RowDefinitions="Auto,Auto,*"
+              RowSpacing="15">
 
-            <Grid ColumnDefinitions="*,50,50" ColumnSpacing="10">
-                <Button Text="+ Nueva Reseña" Command="{Binding NuevaCommand}"
-                        BackgroundColor="#FFA726" TextColor="White" FontAttributes="Bold" CornerRadius="12" HeightRequest="48" FontSize="14" />
+            <!-- BOTONES -->
+            <Grid ColumnDefinitions="*,46,46"
+                  ColumnSpacing="16">
 
-                <ImageButton Grid.Column="1" Source="refresh_icon.png" Command="{Binding CargarCommand}"
-                             BackgroundColor="#FFFFFF" CornerRadius="12" HeightRequest="48" Padding="14">
-                    <ImageButton.Shadow>
-                        <Shadow Brush="#000000" Offset="0,2" Radius="4" Opacity="0.06"/>
-                    </ImageButton.Shadow>
-                </ImageButton>
+                <Button Text="+  AGREGAR RESEÑA"
+                        Command="{Binding NuevaCommand}"
+                        BackgroundColor="#3A2118"
+                        TextColor="White"
+                        CornerRadius="8"
+                        HeightRequest="38"
+                        FontSize="15" />
 
-                <ImageButton Grid.Column="2" Source="user_reviews_icon.png" Command="{Binding CargarMisResenasCommand}"
-                             BackgroundColor="#FFFFFF" CornerRadius="12" HeightRequest="48" Padding="14">
-                    <ImageButton.Shadow>
-                        <Shadow Brush="#000000" Offset="0,2" Radius="4" Opacity="0.06"/>
-                    </ImageButton.Shadow>
-                </ImageButton>
+                <ImageButton Grid.Column="1"
+                             Source="home.png"
+                             Command="{Binding CargarCommand}"
+                             BackgroundColor="#3A2118"
+                             CornerRadius="8"
+                             HeightRequest="25"
+                             
+                             WidthRequest="25"
+                             Padding="12" />
+
+                <ImageButton Grid.Column="2"
+                             Source="edit.png"
+                             Command="{Binding CargarMisResenasCommand}"
+                             BackgroundColor="#3A2118"
+                             CornerRadius="8"
+                             HeightRequest="38"
+                             WidthRequest="46"
+                             Padding="12" />
+
             </Grid>
 
-            <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="10" HeightRequest="46">
-                <Border BackgroundColor="#FFFFFF" StrokeThickness="0" StrokeShape="RoundRectangle 12">
-                    <Border.Shadow>
-                        <Shadow Brush="#000000" Offset="0,2" Radius="4" Opacity="0.04"/>
-                    </Border.Shadow>
-                    <Grid ColumnDefinitions="Auto,*" Padding="14,0">
-                        <Label Text="🔍" FontSize="16" TextColor="#888888" VerticalOptions="Center" Margin="0,0,8,0"/>
-                        <Entry Grid.Column="1" Text="{Binding TextoBusqueda}" Placeholder="Buscar restaurantes o platillos..." 
-                               TextColor="#1A1A1A" PlaceholderColor="#999999" FontSize="14" VerticalOptions="Center" BackgroundColor="Transparent"/>
+            <!-- BUSCADOR -->
+            <Grid Grid.Row="1"
+                  ColumnDefinitions="*,130"
+                  ColumnSpacing="12">
+
+                <!-- SEARCH -->
+                <Border BackgroundColor="#E3E3E3"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 8"
+                        HeightRequest="45">
+
+                    <Grid ColumnDefinitions="45,*">
+
+                        <ImageButton Source="search.png"
+                                     BackgroundColor="Transparent"
+                                     HorizontalOptions="Center"
+                                     VerticalOptions="Center"
+                                     WidthRequest="18"
+                                     HeightRequest="18" />
+
+                        <Entry Grid.Column="1"
+                               Text="{Binding Filtro}"
+                               Placeholder="Buscar..."
+                               PlaceholderColor="#999999"
+                               BackgroundColor="Transparent"
+                               TextColor="Black"
+                               FontSize="15"
+                               VerticalOptions="Center" />
+
                     </Grid>
+
                 </Border>
 
-                <Button Grid.Column="1" Text="⭐ 5" FontSize="14" FontAttributes="Bold" TextColor="#FFA726"
-                        BackgroundColor="#FFF3E0" CornerRadius="12" Padding="15,0" HeightRequest="46" />
+                <!-- PICKER -->
+                <Border Grid.Column="1"
+                        BackgroundColor="#E3E3E3"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 8"
+                        HeightRequest="45">
+
+                    <Picker SelectedIndex="{Binding EstrellaSeleccionadaIndex}"
+                            FontSize="15"
+                            TextColor="Black"
+                            BackgroundColor="Transparent"
+                            VerticalOptions="Center"
+                            HorizontalOptions="Fill"
+                            HeightRequest="45">
+
+                        <Picker.Items>
+                            <x:String>⭐ 1</x:String>
+                            <x:String>⭐ 2</x:String>
+                            <x:String>⭐ 3</x:String>
+                            <x:String>⭐ 4</x:String>
+                            <x:String>⭐ 5</x:String>
+                        </Picker.Items>
+
+                    </Picker>
+
+                </Border>
+
             </Grid>
 
-            <RefreshView Grid.Row="2" Command="{Binding CargarCommand}" RefreshColor="#FFA726">
-                <CollectionView ItemsSource="{Binding Resenas}" SelectionMode="None">
-                    <CollectionView.ItemTemplate>
-                        <DataTemplate>
-                            <controls:ResenaCardView />
-                        </DataTemplate>
-                    </CollectionView.ItemTemplate>
-                </CollectionView>
-            </RefreshView>
+            <!-- LISTA -->
+            <CollectionView Grid.Row="2"
+                            ItemsSource="{Binding ResenasFiltradas}"
+                            SelectionMode="None">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <controls:ResenaCardView />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
 
         </Grid>
+
     </Grid>
+
 </ContentPage>
 <!--<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"

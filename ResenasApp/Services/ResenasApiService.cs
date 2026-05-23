@@ -1,5 +1,4 @@
 using ResenasApp.Models;
-using System.Net.Http.Headers;
 using System.Net.Http.Json;
 
 namespace ResenasApp.Services
@@ -8,78 +7,283 @@ namespace ResenasApp.Services
     {
         private readonly HttpClient httpClient;
 
-        public ResenasApiService()
+        public ResenasApiService(HttpClient httpClient)
         {
-            httpClient = new HttpClient
+            this.httpClient = httpClient;
+        }
+
+        public async Task<(List<ResenaDTO> Resenas, string? Error)> ObtenerResenas()
+        {
+            try
             {
-                BaseAddress = new Uri(ApiConfig.BaseUrl)
-            };
+                ValidarInternet();
+
+                var response = await httpClient.GetAsync("api/Resenas");
+
+                if (!response.IsSuccessStatusCode)
+                    return ([], await ObtenerError(response));
+
+                var resenas = await response.Content.ReadFromJsonAsync<List<ResenaDTO>>() ?? [];
+
+                foreach (var resena in resenas)
+                    resena.ImagenUrl = new Uri(httpClient.BaseAddress!, resena.Imagen.TrimStart('/')).ToString();
+
+                return (resenas, null);
+            }
+            catch (HttpRequestException)
+            {
+                return ([], "No se pudo conectar con la API");
+            }
+            catch (Exception ex)
+            {
+                return ([], ex.Message);
+            }
         }
 
-        public async Task<List<ResenaDTO>> ObtenerResenas()
+        public async Task<(List<ResenaDTO> Resenas, string? Error)> ObtenerMisResenas()
         {
-            AgregarToken();
-            var resenas = await httpClient.GetFromJsonAsync<List<ResenaDTO>>("api/Resenas") ?? new List<ResenaDTO>();
+            try
+            {
+                ValidarInternet();
 
-            foreach (var resena in resenas)
-                resena.ImagenUrl = new Uri(httpClient.BaseAddress!, resena.Imagen.TrimStart('/')).ToString();
+                var response = await httpClient.GetAsync("api/Resenas/misresenas");
 
-            return resenas;
+                if (!response.IsSuccessStatusCode)
+                    return ([], await ObtenerError(response));
+
+                var resenas = await response.Content.ReadFromJsonAsync<List<ResenaDTO>>() ?? [];
+
+                foreach (var resena in resenas)
+                    resena.ImagenUrl = new Uri(httpClient.BaseAddress!, resena.Imagen.TrimStart('/')).ToString();
+
+                return (resenas, null);
+            }
+            catch (HttpRequestException)
+            {
+                return ([], "No se pudo conectar con la API");
+            }
+            catch (Exception ex)
+            {
+                return ([], ex.Message);
+            }
         }
 
-        public async Task<List<ResenaDTO>> ObtenerMisResenas()
+        public async Task<string?> CrearResena(CrearResenaDTO dto)
         {
-            AgregarToken();
-            var resenas = await httpClient.GetFromJsonAsync<List<ResenaDTO>>("api/Resenas/misresenas") ?? new List<ResenaDTO>();
+            try
+            {
+                ValidarInternet();
 
-            foreach (var resena in resenas)
-                resena.ImagenUrl = new Uri(httpClient.BaseAddress!, resena.Imagen.TrimStart('/')).ToString();
+                var response = await httpClient.PostAsJsonAsync("api/Resenas", dto);
 
-            return resenas;
+                if (!response.IsSuccessStatusCode)
+                    return await ObtenerError(response);
+
+                return null;
+            }
+            catch (HttpRequestException)
+            {
+                return "No se pudo conectar con la API";
+            }
+            catch (Exception ex)
+            {
+                return ex.Message;
+            }
         }
 
-        public async Task<bool> CrearResena(CrearResenaDTO dto)
+        public async Task<string?> EditarResena(EditarResenaDTO dto)
         {
-            AgregarToken();
-            var response = await httpClient.PostAsJsonAsync("api/Resenas", dto);
-            return response.IsSuccessStatusCode;
+            try
+            {
+                ValidarInternet();
+
+                var response = await httpClient.PutAsJsonAsync("api/Resenas", dto);
+
+                if (!response.IsSuccessStatusCode)
+                    return await ObtenerError(response);
+
+                return null;
+            }
+            catch (HttpRequestException)
+            {
+                return "No se pudo conectar con la API";
+            }
+            catch (Exception ex)
+            {
+                return ex.Message;
+            }
         }
 
-        public async Task<bool> EditarResena(EditarResenaDTO dto)
+        public async Task<string?> EliminarResena(int id)
         {
-            AgregarToken();
-            var response = await httpClient.PutAsJsonAsync($"api/Resenas", dto);
-            return response.IsSuccessStatusCode;
+            try
+            {
+                ValidarInternet();
+
+                var response = await httpClient.DeleteAsync($"api/Resenas/{id}");
+
+                if (!response.IsSuccessStatusCode)
+                    return await ObtenerError(response);
+
+                return null;
+            }
+            catch (HttpRequestException)
+            {
+                return "No se pudo conectar con la API";
+            }
+            catch (Exception ex)
+            {
+                return ex.Message;
+            }
         }
 
-        public async Task<bool> EliminarResena(int id)
+        public async Task<string?> Like(int id)
         {
-            AgregarToken();
-            var response = await httpClient.DeleteAsync($"api/Resenas/{id}");
-            return response.IsSuccessStatusCode;
+            try
+            {
+                ValidarInternet();
+
+                var response = await httpClient.PutAsync($"api/Resenas/{id}/like", null);
+
+                if (!response.IsSuccessStatusCode)
+                    return await ObtenerError(response);
+
+                return null;
+            }
+            catch (HttpRequestException)
+            {
+                return "No se pudo conectar con la API";
+            }
+            catch (Exception ex)
+            {
+                return ex.Message;
+            }
         }
 
-        public async Task<bool> Like(int id)
+        public async Task<string?> Dislike(int id)
         {
-            AgregarToken();
-            var response = await httpClient.PutAsync($"api/Resenas/{id}/like", null);
-            return response.IsSuccessStatusCode;
+            try
+            {
+                ValidarInternet();
+
+                var response = await httpClient.PutAsync($"api/Resenas/{id}/dislike", null);
+
+                if (!response.IsSuccessStatusCode)
+                    return await ObtenerError(response);
+
+                return null;
+            }
+            catch (HttpRequestException)
+            {
+                return "No se pudo conectar con la API";
+            }
+            catch (Exception ex)
+            {
+                return ex.Message;
+            }
         }
 
-        public async Task<bool> Dislike(int id)
+        private async Task<string> ObtenerError(HttpResponseMessage response)
         {
-            AgregarToken();
-            var response = await httpClient.PutAsync($"api/Resenas/{id}/dislike", null);
-            return response.IsSuccessStatusCode;
+            var error = await response.Content.ReadAsStringAsync();
+
+            if (string.IsNullOrWhiteSpace(error))
+                return "Ocurrió un error al procesar la solicitud.";
+
+            return error;
         }
 
-        private void AgregarToken()
+        private void ValidarInternet()
         {
-            var token = Preferences.Get("token", null);
-            httpClient.DefaultRequestHeaders.Authorization = null;
-
-            if (!string.IsNullOrWhiteSpace(token))
-                httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            if (Connectivity.Current.NetworkAccess != NetworkAccess.Internet)
+                throw new Exception("Verifica tu conexión a internet.");
         }
     }
 }
+
+
+//using ResenasApp.Models;
+//using System.Net.Http.Headers;
+//using System.Net.Http.Json;
+
+//namespace ResenasApp.Services
+//{
+//    public class ResenasApiService
+//    {
+//        private readonly HttpClient httpClient;
+
+//        public ResenasApiService()
+//        {
+//            httpClient = new HttpClient
+//            {
+//                BaseAddress = new Uri(ApiConfig.BaseUrl)
+//            };
+//        }
+
+//        public async Task<List<ResenaDTO>> ObtenerResenas()
+//        {
+//            AgregarToken();
+//            var resenas = await httpClient.GetFromJsonAsync<List<ResenaDTO>>("api/Resenas") ?? new List<ResenaDTO>();
+
+//            foreach (var resena in resenas)
+//                resena.ImagenUrl = new Uri(httpClient.BaseAddress!, resena.Imagen.TrimStart('/')).ToString();
+
+//            return resenas;
+//        }
+
+//        public async Task<List<ResenaDTO>> ObtenerMisResenas()
+//        {
+//            AgregarToken();
+//            var resenas = await httpClient.GetFromJsonAsync<List<ResenaDTO>>("api/Resenas/misresenas") ?? new List<ResenaDTO>();
+
+//            foreach (var resena in resenas)
+//                resena.ImagenUrl = new Uri(httpClient.BaseAddress!, resena.Imagen.TrimStart('/')).ToString();
+
+//            return resenas;
+//        }
+
+//        public async Task<bool> CrearResena(CrearResenaDTO dto)
+//        {
+//            AgregarToken();
+//            var response = await httpClient.PostAsJsonAsync("api/Resenas", dto);
+//            return response.IsSuccessStatusCode;
+//        }
+
+//        public async Task<bool> EditarResena(EditarResenaDTO dto)
+//        {
+//            AgregarToken();
+//            var response = await httpClient.PutAsJsonAsync($"api/Resenas", dto);
+//            return response.IsSuccessStatusCode;
+//        }
+
+//        public async Task<bool> EliminarResena(int id)
+//        {
+//            AgregarToken();
+//            var response = await httpClient.DeleteAsync($"api/Resenas/{id}");
+//            return response.IsSuccessStatusCode;
+//        }
+
+//        public async Task<bool> Like(int id)
+//        {
+//            AgregarToken();
+//            var response = await httpClient.PutAsync($"api/Resenas/{id}/like", null);
+//            return response.IsSuccessStatusCode;
+//        }
+
+//        public async Task<bool> Dislike(int id)
+//        {
+//            AgregarToken();
+//            var response = await httpClient.PutAsync($"api/Resenas/{id}/dislike", null);
+//            return response.IsSuccessStatusCode;
+//        }
+
+//        private void AgregarToken()
+//        {
+//            var token = Preferences.Get("token", null);
+//            httpClient.DefaultRequestHeaders.Authorization = null;
+
+//            if (!string.IsNullOrWhiteSpace(token))
+//                httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+//        }
+//    }
+//}

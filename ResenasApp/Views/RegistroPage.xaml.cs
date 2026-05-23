@@ -1,14 +1,13 @@
-using Microsoft.Extensions.DependencyInjection;
 using ResenasApp.ViewModels;
 
 namespace ResenasApp.Views
 {
     public partial class RegistroPage : ContentPage
     {
-        public RegistroPage()
+        public RegistroPage(AuthViewModel vm)
         {
             InitializeComponent();
-            BindingContext = App.Services.GetRequiredService<AuthViewModel>();
+            BindingContext = vm;
         }
     }
 }

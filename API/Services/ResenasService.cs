@@ -21,34 +21,52 @@ namespace API.Services
         public Repository<Reaccionresena> ReaccionRepo { get; }
         public IMapper Mapper { get; }
 
-        
+
         public List<ResenaDTO> ObtenerResenas(int usuarioId)
         {
             var resenas = ResenaRepo.Query()
                 .Include(x => x.Usuario)
-                 .Where(x => x.UsuarioId != usuarioId)
+                .Include(x => x.Reaccionresenas)
+                .Where(x => x.UsuarioId != usuarioId)
                 .OrderByDescending(x => x.FechaCreacion)
                 .ToList();
 
-            return Mapper.Map<List<ResenaDTO>>(resenas);
+            var listaresenas = Mapper.Map<List<ResenaDTO>>(resenas);
+
+            foreach (var r in listaresenas)
+            {
+                r.MiReaccion = resenas.First(x => x.Id == r.Id).Reaccionresenas
+                    .FirstOrDefault(x => x.UsuarioId == usuarioId)?.Tipo ?? 0;
+            }
+
+            return listaresenas;
         }
 
         public List<ResenaDTO> ObtenerMisResenas(int usuarioId)
         {
             var resenas = ResenaRepo.Query()
-                .Include(x => x.Usuario)
-                .Where(x => x.UsuarioId == usuarioId)
-                .OrderByDescending(x => x.FechaCreacion)
-                .ToList();
+                 .Include(x => x.Usuario)
+                 .Include(x => x.Reaccionresenas)
+                 .Where(x => x.UsuarioId == usuarioId)
+                 .OrderByDescending(x => x.FechaCreacion)
+                 .ToList();
 
-            return Mapper.Map<List<ResenaDTO>>(resenas);
+            var listaresenas = Mapper.Map<List<ResenaDTO>>(resenas);
+
+            foreach (var r in listaresenas)
+            {
+                r.MiReaccion = resenas.First(x => x.Id == r.Id).Reaccionresenas
+                    .FirstOrDefault(x => x.UsuarioId == usuarioId)?.Tipo ?? 0;
+            }
+
+            return listaresenas;
         }
 
         public void CrearResena(CrearResenaDTO dto, int usuarioId, string uploadsPath)
         {
             var usuario = UsuarioRepo.Get(usuarioId);
             if (usuario == null)
-                throw new NullReferenceException("Usuario no encontrado."); 
+                throw new NullReferenceException("Usuario no encontrado.");
 
             var resena = Mapper.Map<Resena>(dto);
             resena.UsuarioId = usuarioId;
@@ -58,7 +76,7 @@ namespace API.Services
             GuardarImagen(resena.Id, dto.ImagenBase64 ?? "", uploadsPath);
 
             var resenaCreada = ResenaRepo.Query().Include(x => x.Usuario).FirstOrDefault(x => x.Id == resena.Id);
-            
+
         }
 
         public void EditarResena(EditarResenaDTO dto, int usuarioId, string uploadsPath)
@@ -78,7 +96,7 @@ namespace API.Services
                 GuardarImagen(resena.Id, dto.ImagenBase64, uploadsPath);
 
             ResenaRepo.Update(resena);
-           
+
         }
 
         public void EliminarResena(int id, int usuarioId, string uploadsPath)
@@ -88,7 +106,7 @@ namespace API.Services
                 throw new NullReferenceException("Resena no encontrada.");
             if (resena.UsuarioId != usuarioId)
                 throw new UnauthorizedAccessException("No tienes permiso para eliminar esta reseña.");
-               
+
 
             var nombreArchivo = $"{resena.Id}.jpg";
             var rutaArchivo = Path.Combine(uploadsPath, nombreArchivo);
@@ -96,7 +114,7 @@ namespace API.Services
                 File.Delete(rutaArchivo);
 
             ResenaRepo.Delete(id);
-            
+
         }
 
         public void Like(int id, int usuarioId)
@@ -134,17 +152,20 @@ namespace API.Services
 
                 ReaccionRepo.Insert(reaccion);
                 ResenaRepo.Update(resena);
-                
+                return;
             }
 
             if (reaccion.Tipo == tipo)
-                throw new InvalidOperationException(tipo == 1 ? "Ya has dado me gusta a esta reseña." : "Ya has dado no me gusta a esta reseña.");
+            {
+                if (tipo == 1)
+                    resena.Likes--;
+                else
+                    resena.Dislikes--;
 
-            //if (reaccion.Tipo == 1)
-            //    resena.Likes--;
-                
-            //else
-            //    resena.Dislikes--;
+                ReaccionRepo.Delete(reaccion.Id);
+                ResenaRepo.Update(resena);
+                return;
+            }
 
             reaccion.Tipo = tipo;
 
@@ -153,18 +174,14 @@ namespace API.Services
                 resena.Dislikes--;
                 resena.Likes++;
             }
-
             else
             {
                 resena.Likes--;
                 resena.Dislikes++;
             }
-                
-                
 
             ReaccionRepo.Update(reaccion);
             ResenaRepo.Update(resena);
-           
         }
 
         private void GuardarImagen(int id, string imagenBase64, string uploadsPath)

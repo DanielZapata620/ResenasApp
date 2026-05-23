@@ -7,12 +7,9 @@ namespace ResenasApp.Services
     {
         private readonly HttpClient httpClient;
 
-        public AuthApiService()
+        public AuthApiService(HttpClient httpClient)
         {
-            httpClient = new HttpClient
-            {
-                BaseAddress = new Uri(ApiConfig.BaseUrl)
-            };
+            this.httpClient = httpClient;
         }
 
         public async Task<LoginResponseDTO?> Login(LoginDTO dto)
@@ -34,6 +31,8 @@ namespace ResenasApp.Services
                     Preferences.Set("token", result.Token);
                     Preferences.Set("nombreUsuario", result.Usuario.NombreUsuario);
                     Preferences.Set("nombre", result.Usuario.Nombre);
+
+                    httpClient.DefaultRequestHeaders.Authorization =new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", result.Token);
                 }
 
                 return result;
@@ -75,6 +74,8 @@ namespace ResenasApp.Services
             Preferences.Remove("token");
             Preferences.Remove("nombreUsuario");
             Preferences.Remove("nombre");
+
+            httpClient.DefaultRequestHeaders.Authorization = null;
         }
 
         public string? ObtenerToken()

@@ -8,7 +8,7 @@
     <Grid>
 
         <!-- Formulario -->
-        <Border Margin="24,60,24,60"
+        <Border Margin="24,180,24,180"
                 Background="White"
                 StrokeThickness="0"
                 StrokeShape="RoundRectangle 7">
