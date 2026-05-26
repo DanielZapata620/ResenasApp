@@ -84,19 +84,16 @@ namespace API.Services
             var resena = ResenaRepo.Get(dto.Id);
             if (resena == null)
                 throw new NullReferenceException("Resena no encontrada.");
+
             if (resena.UsuarioId != usuarioId)
                 throw new UnauthorizedAccessException("No tienes permiso para editar esta reseña.");
 
-            resena.NombrePlatillo = dto.NombrePlatillo ?? "";
-            resena.Calificacion = dto.Calificacion;
-            resena.UbicacionEstablecimiento = dto.UbicacionEstablecimiento ?? "";
-            resena.Telefono = dto.Telefono;
+            Mapper.Map(dto, resena);
 
             if (!string.IsNullOrWhiteSpace(dto.ImagenBase64))
                 GuardarImagen(resena.Id, dto.ImagenBase64, uploadsPath);
 
             ResenaRepo.Update(resena);
-
         }
 
         public void EliminarResena(int id, int usuarioId, string uploadsPath)

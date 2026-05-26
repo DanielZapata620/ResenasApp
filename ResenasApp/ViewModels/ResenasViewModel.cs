@@ -28,7 +28,10 @@ namespace ResenasApp.ViewModels
         private CrearResenaDTO crearResena;
 
         [ObservableProperty]
-        private EditarResenaDTO editarResena;
+        private EditarResenaDTO editarResena; 
+
+        [ObservableProperty]
+        private int estrellaSeleccionada = 5;
 
         [ObservableProperty]
         private bool cargando;
@@ -42,22 +45,23 @@ namespace ResenasApp.ViewModels
             this.authService = authService;
         }
 
+        partial void OnEstrellaSeleccionadaChanged(int value)
+        {
+
+            Filtrar();
+        }
+
         [RelayCommand]
         public void Filtrar()
         {
             ResenasFiltradas.Clear();
 
-            if (string.IsNullOrWhiteSpace(Filtro))
-            {
-                ResenasFiltradas = Resenas;
-                return;
-            }
-
-            var filtro = Filtro.ToLower();
-            var filtradas = Resenas.Where(r =>
-            r.NombrePlatillo.ToLower().Contains(filtro) ||
-            r.UbicacionEstablecimiento.ToLower().Contains(filtro) ||
-            (!string.IsNullOrWhiteSpace(r.Telefono) && r.Telefono.ToLower().Contains(filtro))).ToList();
+            EstrellaSeleccionada += 1;
+           
+            var filtradas = Resenas.Where(r => string.IsNullOrWhiteSpace(Filtro.ToLower()) && r.Calificacion == EstrellaSeleccionada ||
+            r.NombrePlatillo.ToLower().Contains(Filtro.ToLower()) && r.Calificacion == EstrellaSeleccionada ||
+            r.UbicacionEstablecimiento.ToLower().Contains(Filtro.ToLower()) && r.Calificacion == EstrellaSeleccionada ||
+            (!string.IsNullOrWhiteSpace(r.Telefono) && r.Telefono.ToLower().Contains(Filtro.ToLower())) && r.Calificacion == EstrellaSeleccionada).ToList();
 
             filtradas.ForEach(x => ResenasFiltradas.Add(x));
         }
@@ -88,8 +92,10 @@ namespace ResenasApp.ViewModels
                 foreach (var resena in lista)
                 {
                     Resenas.Add(resena);
-                    ResenasFiltradas.Add(resena);
+                    
                 }
+
+                Filtrar();
 
                 Cargando = false;
             }
@@ -129,8 +135,10 @@ namespace ResenasApp.ViewModels
                 foreach (var resena in lista)
                 {
                     Resenas.Add(resena);
-                    ResenasFiltradas.Add(resena);
+                  
                 }
+
+                Filtrar();
 
                 Cargando = false;
             }

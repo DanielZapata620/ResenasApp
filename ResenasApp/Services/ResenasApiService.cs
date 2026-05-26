@@ -26,7 +26,9 @@ namespace ResenasApp.Services
                 var resenas = await response.Content.ReadFromJsonAsync<List<ResenaDTO>>() ?? [];
 
                 foreach (var resena in resenas)
-                    resena.ImagenUrl = new Uri(httpClient.BaseAddress!, resena.Imagen.TrimStart('/')).ToString();
+                {
+                    resena.ImagenUrl = new Uri(httpClient.BaseAddress!, $"Uploads/{resena.Id}.jpg").ToString();
+                }
 
                 return (resenas, null);
             }
@@ -54,8 +56,9 @@ namespace ResenasApp.Services
                 var resenas = await response.Content.ReadFromJsonAsync<List<ResenaDTO>>() ?? [];
 
                 foreach (var resena in resenas)
-                    resena.ImagenUrl = new Uri(httpClient.BaseAddress!, resena.Imagen.TrimStart('/')).ToString();
-
+                {
+                    resena.ImagenUrl = new Uri(httpClient.BaseAddress!, $"Uploads/{resena.Id}.jpg").ToString();
+                }
                 return (resenas, null);
             }
             catch (HttpRequestException)

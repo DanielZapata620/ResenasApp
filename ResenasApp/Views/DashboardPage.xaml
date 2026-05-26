@@ -101,7 +101,8 @@
                                      HorizontalOptions="Center"
                                      VerticalOptions="Center"
                                      WidthRequest="18"
-                                     HeightRequest="18" />
+                                     HeightRequest="18" 
+                                     Command="{Binding FiltrarCommand}"/>
 
                         <Entry Grid.Column="1"
                                Text="{Binding Filtro}"
@@ -123,7 +124,7 @@
                         StrokeShape="RoundRectangle 8"
                         HeightRequest="45">
 
-                    <Picker SelectedIndex="{Binding EstrellaSeleccionadaIndex}"
+                    <Picker SelectedIndex="{Binding EstrellaSeleccionada}"
                             FontSize="15"
                             TextColor="Black"
                             BackgroundColor="Transparent"
