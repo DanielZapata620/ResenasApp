@@ -31,7 +31,7 @@ namespace ResenasApp.ViewModels
         private EditarResenaDTO editarResena; 
 
         [ObservableProperty]
-        private int estrellaSeleccionada = 5;
+        private int estrellaSeleccionada = 4;
 
         [ObservableProperty]
         private bool cargando;
@@ -52,16 +52,22 @@ namespace ResenasApp.ViewModels
         }
 
         [RelayCommand]
+       
         public void Filtrar()
         {
             ResenasFiltradas.Clear();
 
-            EstrellaSeleccionada += 1;
-           
-            var filtradas = Resenas.Where(r => string.IsNullOrWhiteSpace(Filtro.ToLower()) && r.Calificacion == EstrellaSeleccionada ||
-            r.NombrePlatillo.ToLower().Contains(Filtro.ToLower()) && r.Calificacion == EstrellaSeleccionada ||
-            r.UbicacionEstablecimiento.ToLower().Contains(Filtro.ToLower()) && r.Calificacion == EstrellaSeleccionada ||
-            (!string.IsNullOrWhiteSpace(r.Telefono) && r.Telefono.ToLower().Contains(Filtro.ToLower())) && r.Calificacion == EstrellaSeleccionada).ToList();
+            var calificacion = EstrellaSeleccionada + 1;
+            var filtro = Filtro?.ToLower();
+
+            var filtradas = Resenas.Where(r =>
+                r.Calificacion == calificacion &&
+                (
+                    string.IsNullOrWhiteSpace(filtro) ||
+                    r.NombrePlatillo.ToLower().Contains(filtro) ||
+                    r.UbicacionEstablecimiento.ToLower().Contains(filtro) ||
+                    (!string.IsNullOrWhiteSpace(r.Telefono) && r.Telefono.ToLower().Contains(filtro))
+                )).ToList();
 
             filtradas.ForEach(x => ResenasFiltradas.Add(x));
         }
@@ -82,8 +88,13 @@ namespace ResenasApp.ViewModels
 
                 if (resultado.Error != null)
                 {
-                    Mensaje = resultado.Error;
                     Cargando = false;
+
+                    await Snackbar.Make(
+                        resultado.Error,
+                        duration: TimeSpan.FromSeconds(3))
+                        .Show();
+
                     return;
                 }
 
@@ -102,6 +113,7 @@ namespace ResenasApp.ViewModels
             catch (Exception ex)
             {
                 Cargando = false;
+
                 await Snackbar.Make(
                     ex.Message,
                     duration: TimeSpan.FromSeconds(3))
@@ -125,8 +137,13 @@ namespace ResenasApp.ViewModels
 
                 if (resultado.Error != null)
                 {
-                    Mensaje = resultado.Error;
                     Cargando = false;
+
+                    await Snackbar.Make(
+                        resultado.Error,
+                        duration: TimeSpan.FromSeconds(3))
+                        .Show();
+
                     return;
                 }
 
@@ -156,7 +173,8 @@ namespace ResenasApp.ViewModels
         private async Task Nueva()
         {
             Editando = false;
-            CrearResena = new() { Calificacion = 1 };
+            Mensaje = "";
+            CrearResena = new();
             await AppShell.Current.GoToAsync("resenaform");
         }
 
@@ -166,6 +184,7 @@ namespace ResenasApp.ViewModels
             if (resena == null)
                 return;
 
+            Mensaje = "";
             Editando = true;
             EditarResena = new();
             EditarResena.Id = resena.Id;
@@ -183,11 +202,13 @@ namespace ResenasApp.ViewModels
         {
             try
             {
+                Cargando = true;
                 Mensaje = "";
 
                 if (string.IsNullOrWhiteSpace(CrearResena.ImagenBase64))
                 {
                     Mensaje = "Toma una foto del platillo.";
+                    Cargando = false;
                     return;
                 }
 
@@ -196,19 +217,23 @@ namespace ResenasApp.ViewModels
                 if (error != null)
                 {
                     Mensaje = error;
+                    Cargando = false;
                     return;
                 }
 
-                await Cargar();
-                await AppShell.Current.GoToAsync("..");
+                Cargando = false;
 
                 await Snackbar.Make(
                     "Se ha creado la reseña",
                     duration: TimeSpan.FromSeconds(3))
                     .Show();
+
+                await RegresarDashboard();
             }
             catch (Exception ex)
             {
+                Cargando = false;
+
                 await Snackbar.Make(
                     ex.Message,
                     duration: TimeSpan.FromSeconds(3))
@@ -221,6 +246,7 @@ namespace ResenasApp.ViewModels
         {
             try
             {
+                Cargando = true;
                 Mensaje = "";
 
                 var error = await resenasService.EditarResena(EditarResena);
@@ -228,19 +254,23 @@ namespace ResenasApp.ViewModels
                 if (error != null)
                 {
                     Mensaje = error;
+                    Cargando = false;
                     return;
                 }
 
-                await Cargar();
-                await AppShell.Current.GoToAsync("..");
+                Cargando = false;
 
                 await Snackbar.Make(
                     "Se ha guardado la reseña",
                     duration: TimeSpan.FromSeconds(3))
                     .Show();
+
+                await RegresarDashboard();
             }
             catch (Exception ex)
             {
+                Cargando = false;
+
                 await Snackbar.Make(
                     ex.Message,
                     duration: TimeSpan.FromSeconds(3))
@@ -272,6 +302,35 @@ namespace ResenasApp.ViewModels
         }
 
         [RelayCommand]
+        public async Task TomarFotoGaleria()
+        {
+            Mensaje = "";
+
+            var foto = await MediaPicker.Default.PickPhotoAsync();
+
+            if (foto == null)
+            {
+                Mensaje = "No se pudo seleccionar la foto.";
+                return;
+            }
+
+            using var stream = await foto.OpenReadAsync();
+            using var memoryStream = new MemoryStream();
+            await stream.CopyToAsync(memoryStream);
+
+            if (Editando)
+            {
+                EditarResena.ImagenBase64 = Convert.ToBase64String(memoryStream.ToArray());
+                EditarResena.ImagenUrl = foto.FullPath;
+            }
+            else
+            {
+                CrearResena.ImagenBase64 = Convert.ToBase64String(memoryStream.ToArray());
+                CrearResena.ImagenUrl = foto.FullPath;
+            }
+        }
+
+        [RelayCommand]
         private async Task Eliminar(ResenaDTO? resena)
         {
             try
@@ -284,10 +343,14 @@ namespace ResenasApp.ViewModels
                 if (!confirmar)
                     return;
 
+                Cargando = true;
+
                 var error = await resenasService.EliminarResena(resena.Id);
 
                 if (error != null)
                 {
+                    Cargando = false;
+
                     await Snackbar.Make(
                         error,
                         duration: TimeSpan.FromSeconds(3))
@@ -295,10 +358,19 @@ namespace ResenasApp.ViewModels
                     return;
                 }
 
-                await Cargar();
+                Cargando = false;
+
+                await Snackbar.Make(
+                    "Se ha eliminado la reseña",
+                    duration: TimeSpan.FromSeconds(3))
+                    .Show();
+
+                await CargarMisResenas();
             }
             catch (Exception ex)
             {
+                Cargando = false;
+
                 await Snackbar.Make(
                     ex.Message,
                     duration: TimeSpan.FromSeconds(3))
@@ -309,7 +381,13 @@ namespace ResenasApp.ViewModels
         [RelayCommand]
         private async Task CerrarSesion()
         {
+            
             authService.CerrarSesion();
+            VerMisResenas = false;
+            Mensaje = "";
+            Filtro = "";
+            Resenas.Clear();
+            ResenasFiltradas.Clear();
             await AppShell.Current.GoToAsync("//login");
         }
 
@@ -465,6 +543,17 @@ namespace ResenasApp.ViewModels
                     duration: TimeSpan.FromSeconds(3))
                     .Show();
             }
+        }
+
+        [RelayCommand]
+        private async Task RegresarDashboard()
+        {
+            Mensaje = "";
+            Editando = false;
+            
+
+            await CargarMisResenas();
+            await AppShell.Current.GoToAsync("//dashboard");
         }
     }
 }

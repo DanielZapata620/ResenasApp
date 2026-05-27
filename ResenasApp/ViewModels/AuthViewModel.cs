@@ -51,7 +51,13 @@ namespace ResenasApp.ViewModels
                 else
                 {
                     LoginDTO = new();
+                    Mensaje = "";
+
                     await AppShell.Current.GoToAsync("//dashboard");
+
+                    Cargando = false;
+
+                    
                 }
             }
             catch (Exception ex)
@@ -107,12 +113,18 @@ namespace ResenasApp.ViewModels
         [RelayCommand]
         private async Task IrRegistro()
         {
+            RegistroUsuarioDTO = new();
+            Mensaje = "";
+            Cargando = false;
             await AppShell.Current.GoToAsync("registro");
         }
 
         [RelayCommand]
         private async Task IrLogin()
         {
+            LoginDTO = new();
+            Mensaje = "";
+            Cargando = false;
             await AppShell.Current.GoToAsync("..");
         }
     }

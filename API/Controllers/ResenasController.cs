@@ -132,7 +132,7 @@ namespace API.Controllers
                 if (idUsuario == 0)
                     return Unauthorized();
 
-                Service.Dislike(id, idUsuario);
+                Service.Like(id, idUsuario);
 
                 return Ok();
             }

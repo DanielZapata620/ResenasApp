@@ -10,7 +10,7 @@
         <!-- HEADER -->
         <Grid BackgroundColor="#FFA72A"
               Padding="18,0"
-              ColumnDefinitions="*,Auto,Auto"
+              ColumnDefinitions="*,Auto"
               ColumnSpacing="18">
 
             <Label Text="DASHBOARD"
@@ -23,24 +23,9 @@
                          Source="logout.png"
                          Command="{Binding CerrarSesionCommand}"
                          BackgroundColor="Transparent"
-                         WidthRequest="10"
-                         HeightRequest="10"
+                         WidthRequest="36"
+                         HeightRequest="36"
                          Padding="5"/>
-
-            <Border Grid.Column="2"
-                    WidthRequest="42"
-                    HeightRequest="42"
-                    BackgroundColor="#3A2118"
-                    StrokeThickness="0"
-                    StrokeShape="RoundRectangle 21">
-
-                <Label Text="D"
-                       TextColor="White"
-                       FontSize="18"
-                       HorizontalOptions="Center"
-                       VerticalOptions="Center" />
-
-            </Border>
 
         </Grid>
 

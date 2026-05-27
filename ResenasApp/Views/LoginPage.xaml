@@ -5,13 +5,15 @@
              Title="Iniciar sesion"
              BackgroundImageSource="bannerinicio.jpg">
 
-    <Grid>
+    <Grid Padding="24">
 
         <!-- Formulario -->
-        <Border Margin="24,180,24,180"
-                Background="White"
+        <Border Background="White"
                 StrokeThickness="0"
-                StrokeShape="RoundRectangle 7">
+                StrokeShape="RoundRectangle 7"
+                MaximumWidthRequest="420"
+                HorizontalOptions="Center"
+                VerticalOptions="Center">
 
             <Border.Shadow>
                 <Shadow Brush="#90000000"
@@ -59,7 +61,9 @@
                         TextColor="#2E5E4E" />
 
                 <Label Text="{Binding Mensaje}"
-                       TextColor="#B3261E" />
+                       TextColor="#B3261E"
+                       HorizontalTextAlignment="Center"
+                       HorizontalOptions="Center" />
 
             </VerticalStackLayout>
 

@@ -48,7 +48,7 @@
             <Grid ColumnDefinitions="*,8,*">
 
                 <Button Text="TOMAR FOTO"
-                        Command="{Binding TomarFotoCommand}"
+                        Command="{Binding TomarFotoGaleriaCommand}"
                         BackgroundColor="#3A2118"
                         TextColor="White"
                         FontSize="12"
@@ -163,7 +163,9 @@
             <Label Text="{Binding Mensaje}"
                    TextColor="#C62828"
                    FontSize="11"
-                   FontAttributes="Bold" />
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"
+                   HorizontalOptions="Center" />
 
         </VerticalStackLayout>
 
@@ -183,6 +185,7 @@
 
             <Button Grid.Column="2"
                     Text="CANCELAR"
+                    Command="{Binding RegresarDashboardCommand}"
                     BackgroundColor="#3A2118"
                     TextColor="White"
                     FontSize="13"
