@@ -201,8 +201,8 @@ namespace ResenasApp.Services
         {
             var error = await response.Content.ReadAsStringAsync();
 
-            if (string.IsNullOrWhiteSpace(error))
-                return "Ocurrió un error al procesar la solicitud.";
+            //if (string.IsNullOrWhiteSpace(error))
+            //    return "Ocurrió un error al procesar la solicitud.";
 
             return error;
         }

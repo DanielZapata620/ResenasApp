@@ -11,7 +11,7 @@ namespace ResenasApp.ViewModels
     public partial class AuthViewModel : ObservableObject
     {
         private readonly AuthService authService;
-
+        private readonly ResenasViewModel resenasViewModel;
         [ObservableProperty]
         private LoginDTO loginDTO = new LoginDTO();
 
@@ -26,9 +26,10 @@ namespace ResenasApp.ViewModels
         [ObservableProperty]
         private bool cargando;
 
-        public AuthViewModel(AuthService authService)
+        public AuthViewModel(AuthService authService,ResenasViewModel resenasViewModel)
         {
             this.authService = authService;
+            this.resenasViewModel = resenasViewModel;
         }
 
         [RelayCommand]
@@ -50,14 +51,15 @@ namespace ResenasApp.ViewModels
                 }
                 else
                 {
-                    LoginDTO = new();
                     Mensaje = "";
 
+                    await resenasViewModel.Cargar();
                     await AppShell.Current.GoToAsync("//dashboard");
 
                     Cargando = false;
+                    LoginDTO = new();
 
-                    
+
                 }
             }
             catch (Exception ex)

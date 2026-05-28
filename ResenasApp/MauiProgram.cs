@@ -23,9 +23,7 @@ namespace ResenasApp
         fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
     });
 
-//#if DEBUG
-//            builder.Logging.AddDebug();
-//#endif
+
 
             builder.Services.AddSingleton<AuthService>();
             builder.Services.AddSingleton<ResenasService>();
