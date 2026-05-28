@@ -7,36 +7,30 @@
 
     <Grid RowDefinitions="60,*,70">
 
-        <!-- HEADER -->
+       
         <Grid BackgroundColor="#F9A62B"
               Padding="14,0"
-              ColumnDefinitions="Auto,*">
+              ColumnDefinitions="*">
 
-            <ImageButton Source="logout.png"
-                         BackgroundColor="Transparent"
-                         WidthRequest="24"
-                         HeightRequest="24"
-                         VerticalOptions="Center" />
-
-            <Label Grid.Column="1"
-                   Text="EDITAR RESEÑA"
+            <Label
+                   Text="EDITAR RESENA"
                    FontSize="18"
                    FontAttributes="Bold"
                    TextColor="Black"
                    VerticalOptions="Center"
-                   Margin="10,0,0,0" />
+                   HorizontalOptions="Center" />
 
         </Grid>
 
-        <!-- CONTENIDO -->
-        <VerticalStackLayout Grid.Row="1"
-                             Padding="10,12"
-                             Spacing="8">
+    
+        <ScrollView Grid.Row="1">
 
-            <!-- IMAGEN -->
+            <VerticalStackLayout Padding="14,10"
+                                 Spacing="7">
+
             <Border BackgroundColor="#D9D9D9"
                     StrokeThickness="0"
-                    HeightRequest="145"
+                    HeightRequest="160"
                     StrokeShape="RoundRectangle 2">
 
                 <Image Source="{Binding EditarResena.ImagenUrl}"
@@ -44,29 +38,29 @@
 
             </Border>
 
-            <!-- FOTO -->
+           
             <Grid ColumnDefinitions="*,8,*">
 
                 <Button Text="TOMAR FOTO"
+                        Command="{Binding TomarFotoCommand}"
+                        BackgroundColor="#3A2118"
+                        TextColor="White"
+                        FontSize="12"
+                        CornerRadius="8"
+                        HeightRequest="38" />
+
+                <Button Grid.Column="2"
+                        Text="GALERIA"
                         Command="{Binding TomarFotoGaleriaCommand}"
                         BackgroundColor="#3A2118"
                         TextColor="White"
                         FontSize="12"
                         CornerRadius="8"
-                        HeightRequest="34" />
-
-                <Button Grid.Column="2"
-                        Text="GALERIA"
-                        Command="{Binding SeleccionarFotoCommand}"
-                        BackgroundColor="#3A2118"
-                        TextColor="White"
-                        FontSize="12"
-                        CornerRadius="8"
-                        HeightRequest="34" />
+                        HeightRequest="38" />
 
             </Grid>
 
-            <!-- NOMBRE -->
+           
             <Label Text="NOMBRE DEL PLATILLO *"
                    FontSize="11"
                    FontAttributes="Bold"
@@ -75,7 +69,7 @@
             <Border BackgroundColor="#D9D9D9"
                     StrokeThickness="0"
                     StrokeShape="RoundRectangle 8"
-                    HeightRequest="34">
+                    HeightRequest="38">
 
                 <Entry Text="{Binding EditarResena.NombrePlatillo}"
                        FontSize="13"
@@ -85,7 +79,7 @@
 
             </Border>
 
-            <!-- CALIFICACION -->
+          
             <Label Text="CALIFICACION *"
                    FontSize="11"
                    FontAttributes="Bold"
@@ -98,7 +92,7 @@
                         TextColor="Black"
                         BackgroundColor="#D9D9D9"
                         CornerRadius="8"
-                        HeightRequest="30"
+                        HeightRequest="34"
                         WidthRequest="50" />
 
                 <Label Grid.Column="1"
@@ -115,12 +109,12 @@
                         TextColor="Black"
                         BackgroundColor="#D9D9D9"
                         CornerRadius="8"
-                        HeightRequest="30"
+                        HeightRequest="34"
                         WidthRequest="50" />
 
             </Grid>
 
-            <!-- UBICACION -->
+     
             <Label Text="UBICACION *"
                    FontSize="11"
                    FontAttributes="Bold"
@@ -129,7 +123,7 @@
             <Border BackgroundColor="#D9D9D9"
                     StrokeThickness="0"
                     StrokeShape="RoundRectangle 8"
-                    HeightRequest="34">
+                    HeightRequest="38">
 
                 <Entry Text="{Binding EditarResena.UbicacionEstablecimiento}"
                        FontSize="13"
@@ -139,7 +133,6 @@
 
             </Border>
 
-            <!-- TELEFONO -->
             <Label Text="TELEFONO"
                    FontSize="11"
                    FontAttributes="Bold"
@@ -148,28 +141,32 @@
             <Border BackgroundColor="#D9D9D9"
                     StrokeThickness="0"
                     StrokeShape="RoundRectangle 8"
-                    HeightRequest="34">
+                    HeightRequest="38">
 
-                <Entry Text="{Binding EditarResena.Telefono}"
-                       Keyboard="Telephone"
-                       FontSize="13"
-                       BackgroundColor="Transparent"
-                       TextColor="Black"
-                       Margin="8,0" />
+            <Entry Text="{Binding EditarResena.Telefono}"
+                    Keyboard="Numeric"
+                    MaxLength="10"
+                    FontSize="13"
+                    BackgroundColor="Transparent"
+                    TextColor="Black"
+                    Margin="8,0" />
 
-            </Border>
+                </Border>
 
-            <!-- MENSAJE -->
+       
             <Label Text="{Binding Mensaje}"
                    TextColor="#C62828"
                    FontSize="11"
                    FontAttributes="Bold"
                    HorizontalTextAlignment="Center"
-                   HorizontalOptions="Center" />
+                   HorizontalOptions="Center"
+                   LineBreakMode="WordWrap" />
 
-        </VerticalStackLayout>
+            </VerticalStackLayout>
 
-        <!-- BOTONES ABAJO -->
+        </ScrollView>
+
+   
         <Grid Grid.Row="2"
               Padding="8,0,8,10"
               ColumnDefinitions="*,14,*"
@@ -181,7 +178,7 @@
                     TextColor="White"
                     FontSize="13"
                     CornerRadius="10"
-                    HeightRequest="36" />
+                    HeightRequest="42" />
 
             <Button Grid.Column="2"
                     Text="CANCELAR"
@@ -190,7 +187,20 @@
                     TextColor="White"
                     FontSize="13"
                     CornerRadius="10"
-                    HeightRequest="36" />
+                    HeightRequest="42" />
+
+        </Grid>
+
+        <Grid Grid.RowSpan="3"
+              IsVisible="{Binding Cargando}"
+              BackgroundColor="#80000000">
+
+            <ActivityIndicator IsRunning="{Binding Cargando}"
+                               Color="White"
+                               WidthRequest="60"
+                               HeightRequest="60"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
 
         </Grid>
 

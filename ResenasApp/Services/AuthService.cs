@@ -3,11 +3,11 @@ using System.Net.Http.Json;
 
 namespace ResenasApp.Services
 {
-    public class AuthApiService
+    public class AuthService
     {
         private readonly HttpClient httpClient;
 
-        public AuthApiService(HttpClient httpClient)
+        public AuthService(HttpClient httpClient)
         {
             this.httpClient = httpClient;
         }

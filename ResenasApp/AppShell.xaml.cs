@@ -7,7 +7,7 @@ namespace ResenasApp
             InitializeComponent();
             Routing.RegisterRoute("registro", typeof(Views.RegistroPage));
             Routing.RegisterRoute("dashboard", typeof(Views.DashboardPage));
-            Routing.RegisterRoute("resenaform", typeof(Views.ResenaFormPage));
+            Routing.RegisterRoute("agregarresena", typeof(Views.AgregarResenaPage));
             Routing.RegisterRoute("editarresena", typeof(Views.EditarResenaPage));
         }
     }

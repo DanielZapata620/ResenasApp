@@ -18,8 +18,8 @@ namespace API.Validators
                 .NotEmpty().WithMessage("La ubicacion del establecimiento es obligatoria.")
                 .MaximumLength(200).WithMessage("La ubicacion no puede tener mas de 200 caracteres.");
 
-            RuleFor(x => x.Telefono)
-                .MaximumLength(10).WithMessage("El telefono no puede tener mas de 10 caracteres.");
+            RuleFor(x => x.Telefono).Matches(@"^\d{10}$").WithMessage("El telefono debe tener exactamente 10 numeros.")
+                .When(x => !string.IsNullOrWhiteSpace(x.Telefono));
         }
     }
 }

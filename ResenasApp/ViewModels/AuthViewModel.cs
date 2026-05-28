@@ -10,7 +10,7 @@ namespace ResenasApp.ViewModels
 {
     public partial class AuthViewModel : ObservableObject
     {
-        private readonly AuthApiService authService;
+        private readonly AuthService authService;
 
         [ObservableProperty]
         private LoginDTO loginDTO = new LoginDTO();
@@ -26,7 +26,7 @@ namespace ResenasApp.ViewModels
         [ObservableProperty]
         private bool cargando;
 
-        public AuthViewModel(AuthApiService authService)
+        public AuthViewModel(AuthService authService)
         {
             this.authService = authService;
         }

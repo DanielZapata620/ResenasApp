@@ -7,7 +7,6 @@
 
     <Grid RowDefinitions="72,*">
 
-        <!-- HEADER -->
         <Grid BackgroundColor="#FFA72A"
               Padding="18,0"
               ColumnDefinitions="*,Auto"
@@ -29,18 +28,18 @@
 
         </Grid>
 
-        <!-- CONTENIDO -->
+    
         <Grid Grid.Row="1"
               Padding="18,30,18,0"
               RowDefinitions="Auto,Auto,*"
               RowSpacing="15">
 
-            <!-- BOTONES -->
+           
             <Grid ColumnDefinitions="*,46,46"
                   ColumnSpacing="16">
 
                 <Button Text="+  AGREGAR RESEÑA"
-                        Command="{Binding NuevaCommand}"
+                        Command="{Binding IrAgregarCommand}"
                         BackgroundColor="#3A2118"
                         TextColor="White"
                         CornerRadius="8"
@@ -68,12 +67,12 @@
 
             </Grid>
 
-            <!-- BUSCADOR -->
+         
             <Grid Grid.Row="1"
                   ColumnDefinitions="*,130"
                   ColumnSpacing="12">
 
-                <!-- SEARCH -->
+              
                 <Border BackgroundColor="#E3E3E3"
                         StrokeThickness="0"
                         StrokeShape="RoundRectangle 8"
@@ -102,7 +101,7 @@
 
                 </Border>
 
-                <!-- PICKER -->
+             
                 <Border Grid.Column="1"
                         BackgroundColor="#E3E3E3"
                         StrokeThickness="0"
@@ -131,7 +130,6 @@
 
             </Grid>
 
-            <!-- LISTA -->
             <CollectionView Grid.Row="2"
                             ItemsSource="{Binding ResenasFiltradas}"
                             SelectionMode="None">
@@ -149,158 +147,3 @@
     </Grid>
 
 </ContentPage>
-<!--<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:controls="clr-namespace:ResenasApp.Views.Controls"
-             x:Class="ResenasApp.Views.DashboardPage"
-             Title="Dashboard"
-             BackgroundColor="#D9D9D9">
-
-    <Grid RowDefinitions="80,*">
-
-        --><!-- HEADER --><!--
-        <Grid BackgroundColor="#FFA726"
-              Padding="20,0"
-              ColumnDefinitions="*,Auto,Auto"
-              ColumnSpacing="18">
-
-            <Label Text="DASHBOARD"
-                   FontSize="26"
-                   FontAttributes="Bold"
-                   TextColor="Black"
-                   VerticalOptions="Center" />
-
-            <ImageButton Grid.Column="1"
-                         Source="logout.png"
-                         Command="{Binding CerrarSesionCommand}"
-                         BackgroundColor="Transparent"
-                         WidthRequest="36"
-                         HeightRequest="36"
-                         VerticalOptions="Center" />
-
-            <Border Grid.Column="2"
-                    WidthRequest="45"
-                    HeightRequest="45"
-                    BackgroundColor="#E5E5E5"
-                    StrokeThickness="0"
-                    StrokeShape="RoundRectangle 25"
-                    VerticalOptions="Center">
-
-                <Label Text="D"
-                       FontSize="20"
-                       TextColor="Black"
-                       HorizontalOptions="Center"
-                       VerticalOptions="Center" />
-
-            </Border>
-        </Grid>
-
-        --><!-- CONTENIDO --><!--
-        <Grid Grid.Row="1"
-              Padding="20"
-              RowDefinitions="Auto,Auto,*"
-              RowSpacing="18">
-
-            --><!-- BOTONES --><!--
-            <Grid ColumnDefinitions="*,100,100"
-                  ColumnSpacing="28">
-
-                <Button Text="+  AGREGAR RESEÑA"
-                        Command="{Binding NuevaCommand}"
-                        BackgroundColor="#3A2118"
-                        TextColor="White"
-                        CornerRadius="8"
-                        HeightRequest="40"
-                        FontSize="16" />
-
-                <Button Grid.Column="1"
-                        BackgroundColor="#3A2118"
-                        CornerRadius="8"
-                        HeightRequest="40"
-                        Command="{Binding CargarCommand}" Margin="10"/>
-
-                <Button Grid.Column="2"
-                        BackgroundColor="#3A2118"
-                        CornerRadius="8"
-                        HeightRequest="40"
-                        Command="{Binding CargarMisResenasCommand}"/>
-            </Grid>
-
-            --><!-- BUSCADOR Y CALIFICACION --><!--
-            <Grid Grid.Row="1"
-                  ColumnDefinitions="*,80"
-                  ColumnSpacing="10">
-
-                <Border BackgroundColor="#E8CFCF"
-                        StrokeThickness="0"
-                        StrokeShape="RoundRectangle 8"
-                        HeightRequest="38">
-
-                    <Grid ColumnDefinitions="Auto,*"
-                          Padding="8,0">
-
-                        <Label Text="🔍"
-                               FontSize="26"
-                               TextColor="Black"
-                               VerticalOptions="Center" />
-
-                        <Entry Grid.Column="1"
-                               Text="{Binding TextoBusqueda}"
-                               BackgroundColor="Transparent"
-                               TextColor="Black"
-                               PlaceholderColor="#555555" />
-
-                    </Grid>
-                </Border>
-
-                <Border Grid.Column="1"
-                        BackgroundColor="#E8CFCF"
-                        StrokeThickness="0"
-                        StrokeShape="RoundRectangle 8"
-                        HeightRequest="38">
-
-                    <Label Text="5 ⭐"
-                           FontSize="18"
-                           FontAttributes="Bold"
-                           TextColor="Black"
-                           HorizontalOptions="Center"
-                           VerticalOptions="Center" />
-
-                </Border>
-            </Grid>
-
-            --><!-- LISTA DE RESEÑAS --><!--
-            <RefreshView Grid.Row="2"
-                         Command="{Binding CargarCommand}">
-
-                <CollectionView ItemsSource="{Binding Resenas}">
-
-                    <CollectionView.EmptyView>
-                        <Label Text="Todavía no hay reseñas."
-                               HorizontalOptions="Center"
-                               VerticalOptions="Center"
-                               TextColor="#777777" />
-                    </CollectionView.EmptyView>
-
-                    <CollectionView.ItemTemplate>
-                        <DataTemplate>
-
-                            <controls:ResenaCardView BindingContext="{Binding}"
-                                                     LikeCommand="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.LikeCommand}"
-                                                     DislikeCommand="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DislikeCommand}"
-                                                     EditarCommand="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditarCommand}"
-                                                     EliminarCommand="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EliminarCommand}" />
-
-                        </DataTemplate>
-                    </CollectionView.ItemTemplate>
-
-                </CollectionView>
-
-            </RefreshView>
-
-        </Grid>
-
-    </Grid>
-
-</ContentPage>-->

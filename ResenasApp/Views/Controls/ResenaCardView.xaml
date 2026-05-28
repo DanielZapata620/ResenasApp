@@ -90,6 +90,10 @@
                                FontSize="13"
                                TextColor="Black"
                                VerticalOptions="Center" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.MarcarTelefonoCommand}"
+                                CommandParameter="{Binding .}" />
+                        </Grid.GestureRecognizers>
                     </Grid>
 
                     <Grid Grid.Row="2"
@@ -102,7 +106,7 @@
                                VerticalOptions="Center" />
 
                         <Label Grid.Column="1"
-                               Text="{Binding Usuario.NombreUsuario, StringFormat='Usuario: {0}'}"
+                               Text="{Binding Usuario.NombreUsuario}"
                                FontSize="13"
                                TextColor="Black"
                                VerticalOptions="Center" />
@@ -120,7 +124,7 @@
                   ColumnDefinitions="100,100,*,Auto,Auto"
                   ColumnSpacing="4">
 
-                <!-- LIKE -->
+             
                 <Border Margin="6" BackgroundColor="#E8D8B8"
                         StrokeThickness="0"
                         StrokeShape="RoundRectangle 8">
@@ -151,7 +155,7 @@
 
                 </Border>
 
-                <!-- DISLIKE -->
+            
                 <Border Margin="6" Grid.Column="1"
                         BackgroundColor="#FFB6BD"
                         StrokeThickness="0"
@@ -186,7 +190,7 @@
                 <Button Grid.Column="3"
                         Text="Editar"
                         IsVisible="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.VerMisResenas}"
-                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditarCommand}"
+                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.IrEditarCommand}"
                         CommandParameter="{Binding .}"
                         BackgroundColor="Transparent"
                         TextColor="Black"
@@ -208,156 +212,3 @@
         </VerticalStackLayout>
     </Border>
 </ContentView>
-<!--<?xml version="1.0" encoding="utf-8" ?>
-<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ResenasApp.Views.Controls.ResenaCardView"
-             x:Name="Root">
-
-    <Border BackgroundColor="#E8CFCF"
-            StrokeThickness="0"
-            Margin="0,0,0,14"
-            StrokeShape="RoundRectangle 10">
-
-        <VerticalStackLayout Spacing="0">
-
-            --><!-- TITULO --><!--
-            <Border BackgroundColor="#6C6767"
-                    StrokeThickness="0"
-                    Padding="14,10"
-                    StrokeShape="RoundRectangle 10,10,0,0">
-
-                <Label Text="{Binding NombrePlatillo}"
-                       TextColor="White"
-                       FontAttributes="Bold"
-                       FontSize="15" />
-
-            </Border>
-
-            --><!-- CONTENIDO --><!--
-            <Grid Padding="14"
-                  ColumnDefinitions="170,*"
-                  ColumnSpacing="14">
-
-                --><!-- IMAGEN --><!--
-                <Image Source="{Binding ImagenUrl}"
-                       HeightRequest="100"
-                       Aspect="AspectFill"
-                       BackgroundColor="#DDD" />
-
-                --><!-- INFO --><!--
-                <VerticalStackLayout Grid.Column="1"
-                                     Spacing="7">
-
-                    --><!-- CALIFICACION --><!--
-                    <HorizontalStackLayout Spacing="6"
-                                           HorizontalOptions="Center">
-
-                        <Label Text="{Binding Calificacion}"
-                               FontSize="18"
-                               FontAttributes="Bold"
-                               TextColor="Black" />
-
-                        <Label Text="⭐"
-                               FontSize="22"
-                               TextColor="#F4A32C" />
-
-                    </HorizontalStackLayout>
-
-                    --><!-- UBICACION --><!--
-                    <HorizontalStackLayout Spacing="5">
-
-                        <Label Text="📍"
-                               FontSize="13" />
-
-                        <Label Text="{Binding UbicacionEstablecimiento}"
-                               FontSize="13"
-                               TextColor="Black" />
-
-                    </HorizontalStackLayout>
-
-                    --><!-- TELEFONO --><!--
-                    <HorizontalStackLayout Spacing="5">
-
-                        <Label Text="📞"
-                               FontSize="13" />
-
-                        <Label Text="{Binding Telefono}"
-                               FontSize="13"
-                               TextColor="Black" />
-
-                    </HorizontalStackLayout>
-
-                    --><!-- USUARIO --><!--
-                    <HorizontalStackLayout Spacing="5">
-
-                        <Label Text="👤"
-                               FontSize="13" />
-
-                        <Label Text="{Binding Usuario.NombreUsuario}"
-                               FontSize="13"
-                               TextColor="Black" />
-
-                    </HorizontalStackLayout>
-
-                </VerticalStackLayout>
-
-            </Grid>
-
-            --><!-- LINEA --><!--
-            <BoxView HeightRequest="1"
-                     BackgroundColor="#C9B5B5" />
-
-            --><!-- LIKE / DISLIKE --><!--
-            <Grid ColumnDefinitions="2*,2*,*,*"
-      HeightRequest="42">
-
-                --><!-- LIKE --><!--
-                <Button Grid.Column="0"
-            Text="{Binding Likes, StringFormat='👍 {0}'}"
-            Command="{Binding Source={x:Reference Root}, Path=LikeCommand}"
-            CommandParameter="{Binding .}"
-            BackgroundColor="Transparent"
-            TextColor="Black"
-            FontSize="13"
-            CornerRadius="0" />
-
-                --><!-- DISLIKE --><!--
-                <Button Grid.Column="1"
-            Text="{Binding Dislikes, StringFormat='👎 {0}'}"
-            Command="{Binding Source={x:Reference Root}, Path=DislikeCommand}"
-            CommandParameter="{Binding .}"
-            BackgroundColor="Transparent"
-            TextColor="Black"
-            FontSize="13"
-            CornerRadius="0" />
-
-                --><!-- EDITAR --><!--
-                <Button Grid.Column="2"
-            Text="✏️"
-            IsVisible="{Binding VerMisResenas}"
-            Command="{Binding Source={x:Reference Root}, Path=EditarCommand}"
-            CommandParameter="{Binding .}"
-            BackgroundColor="Transparent"
-            TextColor="#D6B36A"
-            FontSize="14"
-            CornerRadius="0" />
-
-                --><!-- ELIMINAR --><!--
-                <Button Grid.Column="3"
-            Text="🗑️"
-            IsVisible="{Binding VerMisResenas}"
-            Command="{Binding Source={x:Reference Root}, Path=EliminarCommand}"
-            CommandParameter="{Binding .}"
-            BackgroundColor="Transparent"
-            TextColor="#B3261E"
-            FontSize="14"
-            CornerRadius="0" />
-
-            </Grid>
-
-        </VerticalStackLayout>
-
-    </Border>
-
-</ContentView>-->

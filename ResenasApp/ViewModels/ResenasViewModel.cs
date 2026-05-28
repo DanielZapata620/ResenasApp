@@ -9,9 +9,9 @@ namespace ResenasApp.ViewModels
 {
     public partial class ResenasViewModel : ObservableObject
     {
-        private readonly ResenasApiService resenasService;
-        private readonly AuthApiService authService;
-
+        private readonly ResenasService resenasService;
+        private readonly AuthService authService;
+        private readonly FotosService fotosService;
         [ObservableProperty]
         private bool editando;
 
@@ -39,10 +39,11 @@ namespace ResenasApp.ViewModels
         public ObservableCollection<ResenaDTO> Resenas { get; set; } = new();
         public ObservableCollection<ResenaDTO> ResenasFiltradas { get; set; } = new();
 
-        public ResenasViewModel(ResenasApiService resenasService, AuthApiService authService)
+        public ResenasViewModel(ResenasService resenasService, AuthService authService, FotosService fotosService)
         {
             this.resenasService = resenasService;
             this.authService = authService;
+            this.fotosService = fotosService;
         }
 
         partial void OnEstrellaSeleccionadaChanged(int value)
@@ -170,16 +171,16 @@ namespace ResenasApp.ViewModels
         }
 
         [RelayCommand]
-        private async Task Nueva()
+        private async Task IrAgregar()
         {
             Editando = false;
             Mensaje = "";
             CrearResena = new();
-            await AppShell.Current.GoToAsync("resenaform");
+            await AppShell.Current.GoToAsync("agregarresena");
         }
 
         [RelayCommand]
-        private async Task Editar(ResenaDTO? resena)
+        private async Task IrEditar(ResenaDTO? resena)
         {
             if (resena == null)
                 return;
@@ -224,7 +225,7 @@ namespace ResenasApp.ViewModels
                 Cargando = false;
 
                 await Snackbar.Make(
-                    "Se ha creado la rese馻",
+                    "Se ha creado la rese帽a",
                     duration: TimeSpan.FromSeconds(3))
                     .Show();
 
@@ -261,7 +262,7 @@ namespace ResenasApp.ViewModels
                 Cargando = false;
 
                 await Snackbar.Make(
-                    "Se ha guardado la rese馻",
+                    "Se ha guardado la rese帽a",
                     duration: TimeSpan.FromSeconds(3))
                     .Show();
 
@@ -281,24 +282,18 @@ namespace ResenasApp.ViewModels
         [RelayCommand]
         private async Task TomarFoto()
         {
-            var foto = await MediaPicker.Default.CapturePhotoAsync();
+            Mensaje = "";
 
-            if (foto == null)
-                return;
+            var ruta = await fotosService.TomarFoto();
 
-            using var stream = await foto.OpenReadAsync();
-            using var memoryStream = new MemoryStream();
-            await stream.CopyToAsync(memoryStream);
-
-            if (Editando)
-                EditarResena.ImagenBase64 = Convert.ToBase64String(memoryStream.ToArray());
+            if (ruta == null)
+            {
+                Mensaje = "No se pudo tomar la foto.";
+            }
             else
-                CrearResena.ImagenBase64 = Convert.ToBase64String(memoryStream.ToArray());
-
-            if (Editando)
-                EditarResena.ImagenUrl = foto.FullPath;
-            else
-                CrearResena.ImagenUrl = foto.FullPath;
+            {
+                await MostrarImagen(ruta);
+            }
         }
 
         [RelayCommand]
@@ -306,27 +301,32 @@ namespace ResenasApp.ViewModels
         {
             Mensaje = "";
 
-            var foto = await MediaPicker.Default.PickPhotoAsync();
+            var ruta = await fotosService.TomarFotoGaleria();
 
-            if (foto == null)
+            if (ruta == null)
             {
                 Mensaje = "No se pudo seleccionar la foto.";
-                return;
-            }
-
-            using var stream = await foto.OpenReadAsync();
-            using var memoryStream = new MemoryStream();
-            await stream.CopyToAsync(memoryStream);
-
-            if (Editando)
-            {
-                EditarResena.ImagenBase64 = Convert.ToBase64String(memoryStream.ToArray());
-                EditarResena.ImagenUrl = foto.FullPath;
             }
             else
             {
-                CrearResena.ImagenBase64 = Convert.ToBase64String(memoryStream.ToArray());
-                CrearResena.ImagenUrl = foto.FullPath;
+                await MostrarImagen(ruta);
+            }
+        }
+
+        private async Task MostrarImagen(string ruta)
+        {
+            var bytes = await File.ReadAllBytesAsync(ruta);
+            var imagenBase64 = Convert.ToBase64String(bytes);
+
+            if (Editando)
+            {
+                EditarResena.ImagenBase64 = imagenBase64;
+                EditarResena.ImagenUrl = ruta;
+            }
+            else
+            {
+                CrearResena.ImagenBase64 = imagenBase64;
+                CrearResena.ImagenUrl = ruta;
             }
         }
 
@@ -338,9 +338,9 @@ namespace ResenasApp.ViewModels
                 if (resena == null)
                     return;
 
-                var confirmar = await Shell.Current.DisplayAlertAsync("Eliminar", "Deseas eliminar esta resena?", "Si", "No");
+                var confirmarEliminacion = await Shell.Current.DisplayAlertAsync("Eliminar", "Deseas eliminar esta resena?", "Si", "No");
 
-                if (!confirmar)
+                if (!confirmarEliminacion)
                     return;
 
                 Cargando = true;
@@ -361,7 +361,7 @@ namespace ResenasApp.ViewModels
                 Cargando = false;
 
                 await Snackbar.Make(
-                    "Se ha eliminado la rese馻",
+                    "Se ha eliminado la rese帽a",
                     duration: TimeSpan.FromSeconds(3))
                     .Show();
 
@@ -431,7 +431,7 @@ namespace ResenasApp.ViewModels
 
                 var reaccionAnterior = resena.MiReaccion;
 
-                var error = await resenasService.Like(resena.Id);
+                var error = await resenasService.Like(resena);
 
                 if (error != null)
                 {
@@ -442,37 +442,10 @@ namespace ResenasApp.ViewModels
                     return;
                 }
 
-                if (reaccionAnterior == 1)
-                {
-                    resena.Likes = Math.Max(0, resena.Likes - 1);
-                    resena.MiReaccion = 0;
-
-                    await Snackbar.Make(
-                        "Se ha eliminado tu reacci髇",
-                        duration: TimeSpan.FromSeconds(3))
-                        .Show();
-                }
-                else if (reaccionAnterior == 2)
-                {
-                    resena.Dislikes = Math.Max(0, resena.Dislikes - 1);
-                    resena.Likes++;
-                    resena.MiReaccion = 1;
-
-                    await Snackbar.Make(
-                        "Se ha registrado tu reacci髇",
-                        duration: TimeSpan.FromSeconds(3))
-                        .Show();
-                }
-                else
-                {
-                    resena.Likes++;
-                    resena.MiReaccion = 1;
-
-                    await Snackbar.Make(
-                        "Se ha registrado tu reacci髇",
-                        duration: TimeSpan.FromSeconds(3))
-                        .Show();
-                }
+                await Snackbar.Make(
+                    reaccionAnterior == 1 ? "Se ha eliminado tu reacci贸n" : "Se ha registrado tu reacci贸n",
+                    duration: TimeSpan.FromSeconds(3))
+                    .Show();
             }
             catch (Exception ex)
             {
@@ -493,7 +466,7 @@ namespace ResenasApp.ViewModels
 
                 var reaccionAnterior = resena.MiReaccion;
 
-                var error = await resenasService.Dislike(resena.Id);
+                var error = await resenasService.Dislike(resena);
 
                 if (error != null)
                 {
@@ -504,37 +477,10 @@ namespace ResenasApp.ViewModels
                     return;
                 }
 
-                if (reaccionAnterior == 2)
-                {
-                    resena.Dislikes = Math.Max(0, resena.Dislikes - 1);
-                    resena.MiReaccion = 0;
-
-                    await Snackbar.Make(
-                        "Se ha eliminado tu reacci髇",
-                        duration: TimeSpan.FromSeconds(3))
-                        .Show();
-                }
-                else if (reaccionAnterior == 1)
-                {
-                    resena.Likes = Math.Max(0, resena.Likes - 1);
-                    resena.Dislikes++;
-                    resena.MiReaccion = 2;
-
-                    await Snackbar.Make(
-                        "Se ha registrado tu reacci髇",
-                        duration: TimeSpan.FromSeconds(3))
-                        .Show();
-                }
-                else
-                {
-                    resena.Dislikes++;
-                    resena.MiReaccion = 2;
-
-                    await Snackbar.Make(
-                        "Se ha registrado tu reacci髇",
-                        duration: TimeSpan.FromSeconds(3))
-                        .Show();
-                }
+                await Snackbar.Make(
+                    reaccionAnterior == 2 ? "Se ha eliminado tu reacci贸n" : "Se ha registrado tu reacci贸n",
+                    duration: TimeSpan.FromSeconds(3))
+                    .Show();
             }
             catch (Exception ex)
             {
@@ -554,6 +500,25 @@ namespace ResenasApp.ViewModels
 
             await CargarMisResenas();
             await AppShell.Current.GoToAsync("//dashboard");
+        }
+
+        [RelayCommand]
+        private async Task MarcarTelefono(ResenaDTO? resena)
+        {
+            if (string.IsNullOrWhiteSpace(resena?.Telefono))
+                return;
+
+            try
+            {
+                PhoneDialer.Default.Open(resena.Telefono);
+            }
+            catch (Exception ex)
+            {
+                await Snackbar.Make(
+                    $"No se pudo abrir el marcador: {ex.Message}",
+                    duration: TimeSpan.FromSeconds(3))
+                    .Show();
+            }
         }
     }
 }

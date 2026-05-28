@@ -2,9 +2,9 @@ using ResenasApp.ViewModels;
 
 namespace ResenasApp.Views
 {
-    public partial class ResenaFormPage : ContentPage
+    public partial class AgregarResenaPage : ContentPage
     {
-        public ResenaFormPage(ResenasViewModel vm)
+        public AgregarResenaPage(ResenasViewModel vm)
         {
             InitializeComponent();
             BindingContext = vm;

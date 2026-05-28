@@ -20,8 +20,6 @@
                             Opacity="0.25"/>
                 </Border.Shadow>
 
-    
-
             <VerticalStackLayout Background="White"
                                  Padding="24"
                                  Spacing="18"
@@ -77,8 +75,6 @@
                                    IsVisible="{Binding Cargando}" />
 
             </VerticalStackLayout>
-
-        
 
             </Border>
         </ScrollView>

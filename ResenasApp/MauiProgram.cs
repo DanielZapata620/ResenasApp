@@ -23,16 +23,17 @@ namespace ResenasApp
         fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
     });
 
-#if DEBUG
-            builder.Logging.AddDebug();
-#endif
+//#if DEBUG
+//            builder.Logging.AddDebug();
+//#endif
 
-            builder.Services.AddSingleton<AuthApiService>();
-            builder.Services.AddSingleton<ResenasApiService>();
+            builder.Services.AddSingleton<AuthService>();
+            builder.Services.AddSingleton<ResenasService>();
+            builder.Services.AddSingleton<FotosService>();
 
             builder.Services.AddSingleton(new HttpClient
             {
-                BaseAddress = new Uri(ApiConfig.BaseUrl)
+                BaseAddress = new Uri("http://resenasapp.duckdns.org")
             });
 
             builder.Services.AddSingleton<AuthViewModel>();
@@ -41,7 +42,7 @@ namespace ResenasApp
             builder.Services.AddTransient<LoginPage>();
             builder.Services.AddTransient<RegistroPage>();
             builder.Services.AddTransient<DashboardPage>();
-            builder.Services.AddTransient<ResenaFormPage>();
+            builder.Services.AddTransient<AgregarResenaPage>();
             builder.Services.AddTransient<EditarResenaPage>();
 
             var app = builder.Build();

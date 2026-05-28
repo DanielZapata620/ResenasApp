@@ -44,7 +44,7 @@
 		<MauiIcon Include="Resources\AppIcon\iconapp.png" Color="#FFFFFF" />
 
 		<!-- Splash Screen -->
-		<MauiSplashScreen Include="Resources\Splash\splashscreen.png" Color="#FFFFFF" BaseSize="512,512" />
+		<MauiSplashScreen Include="Resources\Splash\slashtransparente.png" Color="#2A160F" BaseSize="256,256" />
 
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
@@ -97,6 +97,9 @@
 	<ItemGroup>
 	  <Compile Update="Views\EditarResenaPage.xaml.cs">
 	    <DependentUpon>EditarResenaPage.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Views\AgregarResenaPage.xaml.cs">
+	    <DependentUpon>AgregarResenaPage.xaml</DependentUpon>
 	  </Compile>
 	</ItemGroup>
 

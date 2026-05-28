@@ -95,8 +95,7 @@ namespace API.Controllers
                 var uploadsPath = ObtenerUploadsPath();
                 Service.EditarResena(dto, idUsuario, uploadsPath);
 
-                //if (!result)
-                //    return NotFound("La resena no existe o no pertenece al usuario.");
+              
 
                 return Ok();
             }
@@ -117,8 +116,7 @@ namespace API.Controllers
             var uploadsPath = ObtenerUploadsPath();
             Service.EliminarResena(id, idUsuario, uploadsPath);
 
-            //if (!result)
-            //    return NotFound("La resena no existe o no pertenece al usuario.");
+       
 
             return Ok("Resena eliminada correctamente");
         }
