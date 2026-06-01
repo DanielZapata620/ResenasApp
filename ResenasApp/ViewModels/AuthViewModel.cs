@@ -40,6 +40,13 @@ namespace ResenasApp.ViewModels
                 Cargando = true;
                 Mensaje = "";
 
+                if(string.IsNullOrEmpty(LoginDTO.Usuario) || string.IsNullOrEmpty(LoginDTO.Contrasena))
+                {
+                    Cargando = false;
+                    Mensaje = "Por favor ingrese su usuario y contrasena.";
+                    return;
+                }
+
                 var result = await authService.Login(LoginDTO);
 
                 Cargando = false;
@@ -83,6 +90,13 @@ namespace ResenasApp.ViewModels
 
                 Cargando = true;
                 Mensaje = "";
+
+                if (string.IsNullOrEmpty(RegistroUsuarioDTO.Nombre) || string.IsNullOrEmpty(RegistroUsuarioDTO.Contrasena) || string.IsNullOrEmpty(RegistroUsuarioDTO.Apellido) || string.IsNullOrEmpty(RegistroUsuarioDTO.NombreUsuario))
+                {
+                    Cargando = false;
+                    Mensaje = "Llene todos los datos para poder continuar";
+                    return;
+                }
 
                 var result = await authService.Registrar(RegistroUsuarioDTO);
 

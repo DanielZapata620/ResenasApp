@@ -213,6 +213,13 @@ namespace ResenasApp.ViewModels
                     return;
                 }
 
+                if (string.IsNullOrEmpty(CrearResena.NombrePlatillo)||string.IsNullOrEmpty(CrearResena.UbicacionEstablecimiento))
+                {
+                    Mensaje = "Ingrese el nombre o ubicacion de la reseña";
+                    Cargando = false;
+                    return;
+                }
+
                 var error = await resenasService.CrearResena(CrearResena);
 
                 if (error != null)
@@ -249,6 +256,13 @@ namespace ResenasApp.ViewModels
             {
                 Cargando = true;
                 Mensaje = "";
+
+                if (string.IsNullOrEmpty(EditarResena.NombrePlatillo) || string.IsNullOrEmpty(EditarResena.UbicacionEstablecimiento))
+                {
+                    Mensaje = "Ingrese el nombre o ubicacion de la reseña";
+                    Cargando = false;
+                    return;
+                }
 
                 var error = await resenasService.EditarResena(EditarResena);
 
